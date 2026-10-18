@@ -73,11 +73,120 @@ export function PageTitle({ eyebrow, title }: { eyebrow: string; title: ReactNod
   );
 }
 
-export const projects = [
-  { title: "SAP to SSRS & Power BI Migration", role: "Senior Software Engineer · Clover Infotech", year: "2026", stack: "SSRS · Power BI · MS SQL · Snowflake", outcome: "Migrating SAP reports to SSRS and Power BI — redevelopment, data validation and output reconciliation, with role-based Row-Level Security and automated email subscriptions." },
-  { title: "Vidyapeeth Centre Analytics", role: "Associate · PhysicsWallah", year: "2026", stack: "Power BI · Pandas · Google Sheets · Salesforce", outcome: "KPI dashboards for four education centres tracking enrolments, revenue collection and attendance, plus Salesforce analysis of counsellor and marketing productivity." },
-  { title: "Production & Quality Dashboards", role: "PE · Cognizant", year: "2025", stack: "Power BI · Looker Studio · DAX · SQL", outcome: "Interactive dashboards for production, quality and management teams — recognised for Excellent Performance in June 2025." },
-  { title: "Multi-source ETL & MIS Reporting", role: "PE · Cognizant", year: "2024", stack: "SSIS · SQL Server · Power BI Gateway", outcome: "SSIS packages loading multi-source data into SQL Server, feeding MBR/QBR/YBR reviews and team performance scorecards with scheduled refreshes." },
+export type Company = {
+  name: string;
+  role: string;
+  intro: string;
+  work: { title: string; detail: string }[];
+  tools: string[];
+  award?: string;
+};
+
+export const companies: Company[] = [
+  {
+    name: "Clover Infotech",
+    role: "Senior Software Engineer",
+    intro:
+      "Reporting owner for SSRS and Power BI — building, securing and automating the reports business teams run on, and moving legacy SAP reporting across to them.",
+    work: [
+      {
+        title: "SAP to SSRS & Power BI migration",
+        detail:
+          "Redevelop SAP reports in SSRS and Power BI, with full data validation and output reconciliation so migrated numbers tie back to the originals before cutover.",
+      },
+      {
+        title: "SSRS & Power BI report development",
+        detail:
+          "Develop, enhance and maintain reports against business requirements and user specifications — customising parameters, datasets, filters and SQL queries so each team gets a dynamic, relevant view.",
+      },
+      {
+        title: "Access control & Row-Level Security",
+        detail:
+          "Manage user access to SSRS reports and folders across teams by permission, and implement and maintain Row-Level Security in Power BI so every role sees only the data it owns.",
+      },
+      {
+        title: "Automated report delivery",
+        detail:
+          "Configure and modify SSRS email subscriptions for scheduled stakeholder delivery, then monitor and troubleshoot them so reports arrive on time and accurate.",
+      },
+      {
+        title: "Validation & issue resolution",
+        detail:
+          "Validate report outputs across environments for accuracy and consistency, troubleshoot access, data-accuracy, subscription and execution issues, and partner with business users and technical teams to close reporting gaps within agreed timelines.",
+      },
+    ],
+    tools: ["Power BI", "MS SQL", "SSRS", "Snowflake", "Excel"],
+  },
+  {
+    name: "PhysicsWallah",
+    role: "Associate · Centre Analytics",
+    intro:
+      "Analyst for four Vidyapeeth education centres, turning enrolment, revenue and attendance data into decisions centre teams could act on.",
+    work: [
+      {
+        title: "Centre KPI dashboards",
+        detail:
+          "Developed and maintained Power BI dashboards that converted raw centre data into insight for strategic decisions on student enrolments, revenue collection and attendance.",
+      },
+      {
+        title: "Excel & Google Sheets MIS",
+        detail:
+          "Built advanced spreadsheet reports tracking the same KPIs day to day, improving visibility into business performance between dashboard refreshes.",
+      },
+      {
+        title: "Data preparation with Python",
+        detail:
+          "Imported data from SQL databases, Excel and CSV files with accuracy and completeness checks, then cleaned, transformed and analysed it using Pandas — improving accuracy and reducing turnaround time.",
+      },
+      {
+        title: "Salesforce productivity analysis",
+        detail:
+          "Analysed Salesforce data to evaluate counsellor and marketing team productivity, providing insights used to improve performance.",
+      },
+      {
+        title: "Process improvement",
+        detail:
+          "Partnered with stakeholders to gather requirements and deliver customised reporting, while identifying automation, standardisation and optimisation opportunities that streamlined operations.",
+      },
+    ],
+    tools: ["Power BI", "MS SQL", "Excel", "Google Sheets", "Pandas", "Salesforce"],
+  },
+  {
+    name: "Cognizant Technology Solutions",
+    role: "Process Executive · Production & Quality BI",
+    intro:
+      "BI support for production, quality and management teams — dashboards, ETL pipelines and the business reviews leadership runs on.",
+    work: [
+      {
+        title: "Power BI & Looker Studio dashboards",
+        detail:
+          "Developed interactive dashboards aligned to business KPIs for production, quality and management audiences, with combo, pie and bar charts, time-series analysis and synced slicers for effective data storytelling.",
+      },
+      {
+        title: "DAX & custom metrics",
+        detail:
+          "Designed DAX queries, calculated fields and custom metrics that converted raw operational data into actionable insights.",
+      },
+      {
+        title: "SQL & MIS reporting",
+        detail:
+          "Wrote SQL queries using INNER and LEFT joins, CTEs and reusable views to extract, transform and validate data feeding MIS reporting and dashboards.",
+      },
+      {
+        title: "SSIS ETL & scheduled refresh",
+        detail:
+          "Supported development of SSIS packages extracting, transforming and loading multi-source data into SQL Server, with Row-Level Security and Power BI Gateway scheduled refreshes keeping published dashboards secure and current.",
+      },
+      {
+        title: "Business reviews & scorecards",
+        detail:
+          "Prepared monthly, quarterly and yearly business reviews plus executive summaries highlighting KPIs and trends, and maintained team performance scorecards tracking productivity, quality and operational KPIs.",
+      },
+    ],
+    tools: ["Power BI", "Looker Studio", "MS SQL", "Excel", "Google Sheets", "SSIS"],
+    award:
+      "Recognised with an Excellent Performance award for delivering innovative dashboards that supported production, quality and secondary metrics.",
+  },
 ];
 
 export function head(title: string, description: string) {
