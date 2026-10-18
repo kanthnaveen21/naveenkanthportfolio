@@ -56,7 +56,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
       </header>
-      <main className="fade-up">{children}</main>
+      <main key={pathname} className="page-slide">{children}</main>
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs uppercase tracking-widest text-muted-foreground">
           <span>© 2026 Naveen Kanth Munagala</span>
