@@ -59,7 +59,7 @@ function Index() {
             <img
               src={photo.url}
               alt="Portrait of Naveen Kanth"
-              className="relative w-full max-w-[150px] rounded-t-full object-cover lg:max-w-md"
+              className="relative aspect-square w-full max-w-[150px] rounded-full object-cover object-top lg:aspect-auto lg:max-w-md lg:rounded-t-full lg:object-cover"
             />
 
           </div>
