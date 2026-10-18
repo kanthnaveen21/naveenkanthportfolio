@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import resume from "@/assets/resume.pdf.asset.json";
 import { SiteShell, PageTitle, head } from "@/components/site-shell";
 
 export const Route = createFileRoute("/contact")({
-  head: () => head("Contact — Naveen", "Get in touch with Naveen for engineering roles, consulting or collaboration."),
+  head: () => head("Contact — Naveen Kanth", "Get in touch with Naveen Kanth for BI, SSRS and Power BI roles or collaboration."),
   component: Contact,
 });
 
-const EMAIL = "hello@naveen.dev";
+const EMAIL = "kanthnaveen21@gmail.com";
 const field = "w-full border-b border-input bg-transparent py-3 outline-none transition-colors focus:border-primary";
 
 function Contact() {
@@ -19,11 +20,10 @@ function Contact() {
   return (
     <SiteShell>
       <PageTitle eyebrow="Contact" title={<>Let's <span className="italic">talk</span></>} />
-      <a href={`mailto:${EMAIL}`} className="ink-link font-serif text-4xl text-primary">{EMAIL}</a>
+      <a href={`mailto:${EMAIL}`} className="ink-link break-all font-serif text-3xl text-primary sm:text-4xl">{EMAIL}</a>
       <ul className="mt-8 flex flex-wrap gap-6 text-sm uppercase tracking-widest text-muted-foreground">
-        <li><a className="ink-link hover:text-primary" href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a className="ink-link hover:text-primary" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
-        <li><a className="ink-link hover:text-primary" href="#">Resume (PDF)</a></li>
+        <li><a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a></li>
+        <li><a className="ink-link hover:text-primary" href={resume.url} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
       </ul>
       <form onSubmit={submit} className="mt-16 space-y-8 border-t border-border pt-10">
         <input required maxLength={100} placeholder="Your name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
