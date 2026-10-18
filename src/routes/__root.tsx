@@ -124,7 +124,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useLenisSmooth();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -132,30 +131,4 @@ function RootComponent() {
       <Outlet />
     </QueryClientProvider>
   );
-}
-
-function useLenisSmooth() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let lenis: { raf: (t: number) => void; destroy: () => void } | undefined;
-    let raf = 0;
-    let cancelled = false;
-
-    (async () => {
-      const { default: Lenis } = await import("lenis");
-      if (cancelled) return;
-      lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-      const loop = (time: number) => {
-        lenis?.raf(time);
-        raf = requestAnimationFrame(loop);
-      };
-      raf = requestAnimationFrame(loop);
-    })();
-
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
-      lenis?.destroy();
-    };
-  }, []);
 }
