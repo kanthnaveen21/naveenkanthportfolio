@@ -19,18 +19,20 @@ function Contact() {
   };
   return (
     <SiteShell>
-      <PageTitle eyebrow="Contact" title={<>Let's <span className="italic">talk</span></>} />
-      <a href={`mailto:${EMAIL}`} className="ink-link break-all font-serif text-3xl text-primary sm:text-4xl">{EMAIL}</a>
-      <ul className="mt-8 flex flex-wrap gap-6 text-sm uppercase tracking-widest text-muted-foreground">
-        <li><a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a></li>
-        <li><a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a className="ink-link hover:text-primary" href={resume.url} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
-      </ul>
-      <form onSubmit={submit} className="mt-16 space-y-8 border-t border-border pt-10">
-        <input required maxLength={100} placeholder="Your name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-        <textarea required maxLength={2000} rows={5} placeholder="Your message" className={field} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
-        <button className="rounded-sm bg-primary px-8 py-3 text-sm uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-85">Send message</button>
-      </form>
+      <PageTitle eyebrow="Contact" title={<>Let's <span className="text-primary">talk</span></>} />
+      <div className="mx-auto max-w-6xl px-6 pb-20">
+        <a href={`mailto:${EMAIL}`} className="ink-link break-all font-display text-4xl tracking-wide text-foreground hover:text-primary sm:text-5xl">{EMAIL}</a>
+        <ul className="mt-8 flex flex-wrap gap-6 text-sm uppercase tracking-widest text-muted-foreground">
+          <li><a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a></li>
+          <li><a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a className="ink-link hover:text-primary" href={resume.url} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
+        </ul>
+        <form onSubmit={submit} className="mt-16 max-w-2xl space-y-8 border-t border-border pt-10">
+          <input required maxLength={100} placeholder="Your name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+          <textarea required maxLength={2000} rows={5} placeholder="Your message" className={field} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
+          <button className="rounded-full bg-primary px-8 py-3 text-sm font-semibold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105">Send message</button>
+        </form>
+      </div>
     </SiteShell>
   );
 }

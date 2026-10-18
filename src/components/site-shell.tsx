@@ -2,58 +2,73 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 const nav = [
-  { to: "/", label: "Index" },
-  { to: "/work", label: "Work" },
-  { to: "/experience", label: "Experience" },
+  { to: "/work", label: "Works" },
   { to: "/about", label: "About" },
+  { to: "/experience", label: "Experience" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[minmax(320px,38%)_1fr]">
-      <aside className="border-b border-border px-8 py-10 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
-        <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio — 2026</p>
-          <Link to="/" className="mt-6 block font-serif text-6xl leading-none text-primary lg:text-7xl">
-            Naveen Kanth<span className="italic">.</span>
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link to="/" className="font-display text-3xl tracking-wide text-foreground">
+            NAVEEN<span className="text-primary">KANTH</span>
           </Link>
-          <p className="mt-4 font-serif text-2xl italic text-foreground">Senior Software Engineer · BI Developer</p>
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Around 4 years turning complex data into clear insight with SQL Server, SSRS, SSIS and Power BI.
-          </p>
-          <nav className="mt-10 flex flex-wrap gap-x-6 gap-y-3 lg:flex-col">
-            {nav.map((n, i) => (
+          <nav className="hidden items-center gap-8 md:flex">
+            {nav.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                activeOptions={{ exact: n.to === "/" }}
-                className="group flex items-baseline gap-3 text-sm text-muted-foreground transition-colors hover:text-primary data-[status=active]:text-primary"
+                className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary"
               >
-                <span className="font-serif text-xs">0{i + 1}</span>
-                <span className="ink-link">{n.label}</span>
+                {n.label}
               </Link>
             ))}
           </nav>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 border border-border px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:border-primary hover:text-primary"
+          >
+            <span className="flex size-5 items-center justify-center bg-primary text-[10px] text-primary-foreground">→</span>
+            Let's talk
+          </Link>
         </div>
-        <div className="mt-10 flex gap-5 text-xs uppercase tracking-widest text-muted-foreground">
-          <a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a>
-          <a className="ink-link hover:text-primary" href="mailto:kanthnaveen21@gmail.com">Email</a>
-          <a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a>
+        <nav className="flex items-center justify-center gap-6 border-t border-border px-6 py-2 md:hidden">
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground data-[status=active]:text-primary"
+            >
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+      </header>
+      <main className="fade-up">{children}</main>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs uppercase tracking-widest text-muted-foreground">
+          <span>© 2026 Naveen Kanth Munagala</span>
+          <div className="flex gap-6">
+            <a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a>
+            <a className="ink-link hover:text-primary" href="mailto:kanthnaveen21@gmail.com">Email</a>
+            <a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
         </div>
-      </aside>
-      <main className="px-8 py-12 lg:px-16 lg:py-14">
-        <div className="fade-up mx-auto max-w-3xl">{children}</div>
-      </main>
+      </footer>
     </div>
   );
 }
 
 export function PageTitle({ eyebrow, title }: { eyebrow: string; title: ReactNode }) {
   return (
-    <header className="mb-12 border-b border-border pb-8">
-      <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{eyebrow}</p>
-      <h1 className="mt-4 font-serif text-5xl leading-tight text-primary lg:text-6xl">{title}</h1>
+    <header className="mx-auto mb-12 max-w-6xl border-b border-border px-6 pb-8 pt-16">
+      <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+        <span className="inline-block size-1.5 bg-primary" />{eyebrow}
+      </p>
+      <h1 className="mt-4 font-display text-6xl leading-[0.95] tracking-wide text-foreground lg:text-8xl">{title}</h1>
     </header>
   );
 }
