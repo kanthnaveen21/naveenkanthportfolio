@@ -31,7 +31,7 @@ function Index() {
     <SiteShell>
       <section className="relative overflow-hidden border-b border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-0 pt-16 lg:grid-cols-2 lg:pt-24">
-          <div className="pb-16">
+          <div className="anim-slide-l pb-16">
             <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
               <span className="inline-block size-1.5 bg-primary" /> BI Developer · SSRS & Power BI
             </p>
@@ -50,7 +50,7 @@ function Index() {
               Hire me now
             </Link>
           </div>
-          <div className="relative flex justify-center lg:justify-end">
+          <div className="anim-slide-r relative flex justify-center lg:justify-end" style={{ animationDelay: "0.15s" }}>
             <div className="hero-glow absolute inset-0 -z-0" aria-hidden />
             <img
               src={photo.url}
@@ -59,19 +59,19 @@ function Index() {
             />
           </div>
         </div>
-        <p className="pointer-events-none select-none whitespace-nowrap px-6 text-center font-display text-[18vw] leading-[0.8] tracking-wide text-foreground/95 lg:text-[11rem]">
+        <p className="anim-slide-b pointer-events-none select-none whitespace-nowrap px-6 text-center font-display text-[18vw] leading-[0.8] tracking-wide text-foreground/95 lg:text-[11rem]" style={{ animationDelay: "0.3s" }}>
           NAVEEN <span className="text-primary">KANTH</span>
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="anim-slide-l mx-auto max-w-6xl px-6 py-20" style={{ animationDelay: "0.2s" }}>
         <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
           <span className="inline-block size-1.5 bg-primary" /> What I work with
         </p>
         <h2 className="mt-4 mb-10 font-display text-6xl tracking-wide text-foreground">Skills</h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {skills.map((s) => (
-            <article key={s.name} className="group rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_10px_40px_-10px_var(--primary)]">
+          {skills.map((s, i) => (
+            <article key={s.name} className="anim-slide-b group rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_10px_40px_-10px_var(--primary)]" style={{ animationDelay: `${0.25 + i * 0.08}s` }}>
               <img src={s.img} alt="" loading="lazy" width={400} height={400} className="skill-icon size-20 object-contain" />
               <h3 className="mt-5 font-display text-2xl tracking-wide text-foreground group-hover:text-primary">{s.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
@@ -81,8 +81,8 @@ function Index() {
       </section>
       <section className="border-t border-border">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-6 py-16">
-          {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l]) => (
-            <div key={l}>
+          {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l], i) => (
+            <div key={l} className="anim-slide-b" style={{ animationDelay: `${0.3 + i * 0.12}s` }}>
               <p className="font-display text-6xl text-primary lg:text-7xl">{n}</p>
               <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{l}</p>
             </div>
