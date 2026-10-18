@@ -1,4 +1,6 @@
 # Tasks
+- [x] Add supplied skill details and accessible hover/click/tap popups.
+- [x] Verify popup interactions and desktop/mobile presentation.
 - [x] Combine all requested sections into one continuous page and preserve old URLs as redirects.
 - [x] Add smooth anchor navigation, active-section highlighting, mobile menu, and back-to-top.
 - [x] Verify desktop, tablet, and mobile navigation and project controls.

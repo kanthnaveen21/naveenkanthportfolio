@@ -17,6 +17,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-skill-popup: var(--skill-popup);
+  --color-backdrop: var(--backdrop);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -51,6 +53,8 @@
 
 :root {
   --radius: 0.25rem;
+  --skill-popup: #1a1816;
+  --backdrop: oklch(0 0 0 / 75%);
   --background: oklch(0.16 0.006 60);
   --foreground: oklch(0.95 0.005 80);
   --card: oklch(0.2 0.008 55);
@@ -110,6 +114,7 @@
 
 /* Light mode (html.light, toggled from the navbar) */
 html.light {
+  --skill-popup: var(--card);
   --background: oklch(0.96 0.008 85);
   --foreground: oklch(0.25 0.01 55);
   --card: oklch(0.92 0.008 80);
@@ -149,4 +154,8 @@ html.light .skill-icon {
   background-color: oklch(0.22 0.008 55);
   border-radius: 1rem;
   padding: 0.375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-dialog, .skill-dialog + *, [data-slot="skill-overlay"] { animation: none !important; transition: none !important; }
 }
