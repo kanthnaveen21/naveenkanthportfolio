@@ -137,11 +137,12 @@ html.light .hero-glow {
   background: radial-gradient(circle at 50% 35%, oklch(0.68 0.19 40 / 30%) 0%, oklch(0.68 0.19 40 / 12%) 45%, transparent 72%);
 }
 
-/* Lenis smooth scrolling */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Native anchor scrolling with clearance for the sticky header. */
+html { scroll-behavior: smooth; }
+.portfolio-section { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 
 /* Skill icons are drawn in coral + off-white; keep them readable on light cards */
 html.light .skill-icon {

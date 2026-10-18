@@ -9,4 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the project image carousel and downloads in a shared ProjectShowcase component used by Home and the separate Projects route, so both show the same supplied assets.
+- Render the portfolio as ordered anchor sections on the index route; legacy published routes redirect to their corresponding section so old links remain usable.
+- Keep project carousels and downloads in the shared ProjectShowcase component so the supplied assets have one presentation implementation.
+- Use native CSS smooth scrolling and IntersectionObserver section tracking; avoid a second scroll engine that overrides native anchor behavior.
