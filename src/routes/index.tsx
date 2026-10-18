@@ -1,6 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SiteShell, projects, head } from "@/components/site-shell";
+import { SiteShell, head } from "@/components/site-shell";
 import photo from "@/assets/naveen.jpg.asset.json";
+import sql from "@/assets/skills/sql.png";
+import ssrs from "@/assets/skills/ssrs.png";
+import powerbi from "@/assets/skills/powerbi.png";
+import ssis from "@/assets/skills/ssis.png";
+import looker from "@/assets/skills/looker.png";
+import modelling from "@/assets/skills/modelling.png";
+import excel from "@/assets/skills/excel.png";
+import sap from "@/assets/skills/sap.png";
+
+const skills = [
+  { name: "MS SQL / T-SQL", desc: "Queries, stored procedures, tuning", img: sql },
+  { name: "SSRS", desc: "Paginated & operational reports", img: ssrs },
+  { name: "Power BI", desc: "Interactive dashboards, DAX", img: powerbi },
+  { name: "SSIS", desc: "ETL pipelines from multiple sources", img: ssis },
+  { name: "Looker Studio", desc: "Google-based reporting", img: looker },
+  { name: "Data Modelling", desc: "Star schemas, relationships", img: modelling },
+  { name: "Excel / Sheets", desc: "MIS reports, pivots", img: excel },
+  { name: "SAP Migration", desc: "Moving reports to SSRS & Power BI", img: sap },
+];
 
 export const Route = createFileRoute("/")({
   head: () => head("Naveen Kanth — SSRS & Power BI Developer", "Portfolio of Naveen Kanth Munagala, senior software engineer specialising in SQL Server, SSRS, SSIS and Power BI."),
@@ -46,20 +65,19 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="mb-10 flex items-baseline justify-between">
-          <h2 className="font-display text-5xl tracking-wide text-foreground">Selected work</h2>
-          <Link to="/work" className="ink-link text-sm uppercase tracking-widest text-muted-foreground hover:text-primary">All projects →</Link>
+        <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+          <span className="inline-block size-1.5 bg-primary" /> What I work with
+        </p>
+        <h2 className="mt-4 mb-10 font-display text-6xl tracking-wide text-foreground">Skills</h2>
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {skills.map((s) => (
+            <article key={s.name} className="group rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_10px_40px_-10px_var(--primary)]">
+              <img src={s.img} alt="" loading="lazy" width={400} height={400} className="size-20 object-contain" />
+              <h3 className="mt-5 font-display text-2xl tracking-wide text-foreground group-hover:text-primary">{s.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
+            </article>
+          ))}
         </div>
-        {projects.slice(0, 3).map((p, i) => (
-          <article key={p.title} className="group grid gap-2 border-t border-border py-8 sm:grid-cols-[auto_1fr_auto] sm:items-baseline sm:gap-8">
-            <span className="font-display text-xl text-primary">0{i + 1}</span>
-            <div>
-              <h3 className="font-display text-4xl tracking-wide text-foreground transition-colors group-hover:text-primary">{p.title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{p.stack}</p>
-            </div>
-            <span className="text-sm uppercase tracking-widest text-muted-foreground">{p.year}</span>
-          </article>
-        ))}
       </section>
 
       <section className="border-t border-border">
