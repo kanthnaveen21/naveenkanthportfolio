@@ -72,7 +72,7 @@ function Index() {
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {skills.map((s) => (
             <article key={s.name} className="group rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[0_10px_40px_-10px_var(--primary)]">
-              <img src={s.img} alt="" loading="lazy" width={400} height={400} className="size-20 object-contain" />
+              <img src={s.img} alt="" loading="lazy" width={400} height={400} className="skill-icon size-20 object-contain" />
               <h3 className="mt-5 font-display text-2xl tracking-wide text-foreground group-hover:text-primary">{s.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{s.desc}</p>
             </article>

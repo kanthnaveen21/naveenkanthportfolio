@@ -108,6 +108,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.add("light")}}catch(e){}',
+          }}
+        />
       </head>
       <body className="font-sans antialiased">
         {children}
