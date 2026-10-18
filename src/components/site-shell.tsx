@@ -3,12 +3,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const nav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/experience", label: "Experience" },
-  { to: "/work", label: "Works" },
-  { to: "/projects", label: "Projects" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", label: "Home", hash: "", includeHash: true },
+  { to: "/", label: "Skills", hash: "skills", includeHash: true },
+  { to: "/about", label: "About", hash: "", includeHash: false },
+  { to: "/experience", label: "Experience", hash: "", includeHash: false },
+  { to: "/work", label: "Works", hash: "", includeHash: false },
+  { to: "/projects", label: "Projects", hash: "", includeHash: false },
+  { to: "/contact", label: "Contact", hash: "", includeHash: false },
 ] as const;
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -23,9 +24,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav className="hidden items-center gap-8 md:flex">
             {nav.map((n) => (
               <Link
-                key={n.to}
-                to={n.to}
-                activeOptions={{ exact: true }}
+                key={n.label}
+                to={n.to} hash={n.hash}
+                activeOptions={{ exact: true, includeHash: n.includeHash }}
                 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary"
               >
                 {n.label}
@@ -43,12 +44,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
         </div>
-        <nav className="flex items-center justify-center gap-3 border-t border-border px-3 py-2 sm:gap-6 md:hidden">
+        <nav className="flex flex-wrap items-center justify-center gap-3 border-t border-border px-3 py-2 sm:gap-6 md:hidden">
           {nav.map((n) => (
             <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: true }}
+              key={n.label}
+              to={n.to} hash={n.hash}
+              activeOptions={{ exact: true, includeHash: n.includeHash }}
               className="text-[10px] font-medium uppercase tracking-normal text-muted-foreground data-[status=active]:text-primary sm:text-[11px] sm:tracking-[0.2em]"
             >
               {n.label}
