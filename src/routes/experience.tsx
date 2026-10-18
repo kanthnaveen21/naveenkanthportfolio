@@ -23,34 +23,36 @@ const skills = {
 function Experience() {
   return (
     <SiteShell>
-      <PageTitle eyebrow="Career" title={<>Four years of <span className="italic">data stories</span></>} />
-      <ol>
-        {roles.map((r) => (
-          <li key={r.period} className="grid gap-2 border-b border-border py-8 sm:grid-cols-[170px_1fr]">
-            <span className="font-serif italic text-muted-foreground">{r.period}</span>
-            <div>
-              <h2 className="font-serif text-3xl text-primary">{r.title}</h2>
-              <p className="text-sm uppercase tracking-widest text-muted-foreground">{r.company}</p>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{r.text}</p>
-              <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">{r.tools}</p>
+      <PageTitle eyebrow="Career" title={<>Four years of <span className="text-primary">data stories</span></>} />
+      <div className="mx-auto max-w-6xl px-6 pb-20">
+        <ol>
+          {roles.map((r) => (
+            <li key={r.period} className="grid gap-2 border-b border-border py-8 sm:grid-cols-[200px_1fr]">
+              <span className="text-sm uppercase tracking-widest text-primary">{r.period}</span>
+              <div>
+                <h2 className="font-display text-4xl tracking-wide text-foreground">{r.title}</h2>
+                <p className="text-sm uppercase tracking-widest text-muted-foreground">{r.company}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{r.text}</p>
+                <p className="mt-3 text-xs uppercase tracking-widest text-muted-foreground">{r.tools}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h2 className="mt-16 font-display text-5xl tracking-wide text-foreground">Skills</h2>
+        <dl className="mt-6">
+          {Object.entries(skills).map(([k, v]) => (
+            <div key={k} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[200px_1fr]">
+              <dt className="text-xs uppercase tracking-widest text-primary">{k}</dt>
+              <dd className="text-muted-foreground">{v}</dd>
             </div>
-          </li>
-        ))}
-      </ol>
-      <h2 className="mt-16 font-serif text-3xl text-primary">Skills</h2>
-      <dl className="mt-6">
-        {Object.entries(skills).map(([k, v]) => (
-          <div key={k} className="grid gap-1 border-t border-border py-4 sm:grid-cols-[170px_1fr]">
-            <dt className="text-xs uppercase tracking-widest text-muted-foreground">{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <h2 className="mt-16 font-serif text-3xl text-primary">Education & awards</h2>
-      <ul className="mt-6 space-y-4 border-t border-border pt-4 text-muted-foreground">
-        <li>B.Tech — KKR & KSR Institute of Technology and Sciences, 2022 (CGPA 7.21)</li>
-        <li>Recognised for Excellent Performance, June 2025 — Cognizant</li>
-      </ul>
+          ))}
+        </dl>
+        <h2 className="mt-16 font-display text-5xl tracking-wide text-foreground">Education & awards</h2>
+        <ul className="mt-6 space-y-4 border-t border-border pt-4 text-muted-foreground">
+          <li>B.Tech — KKR & KSR Institute of Technology and Sciences, 2022 (CGPA 7.21)</li>
+          <li>Recognised for Excellent Performance, June 2025 — Cognizant</li>
+        </ul>
+      </div>
     </SiteShell>
   );
 }
