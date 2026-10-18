@@ -64,7 +64,7 @@ function Index() {
         </p>
       </section>
 
-      <section className="anim-slide-l mx-auto max-w-6xl px-6 py-20" style={{ animationDelay: "0.2s" }}>
+      <section id="skills" className="anim-slide-l mx-auto max-w-6xl scroll-mt-32 px-6 py-20 md:scroll-mt-24" style={{ animationDelay: "0.2s" }}>
         <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
           <span className="inline-block size-1.5 bg-primary" /> What I work with
         </p>
