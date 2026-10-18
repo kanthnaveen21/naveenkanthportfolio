@@ -23,6 +23,7 @@ function Contact() {
       <a href={`mailto:${EMAIL}`} className="ink-link break-all font-serif text-3xl text-primary sm:text-4xl">{EMAIL}</a>
       <ul className="mt-8 flex flex-wrap gap-6 text-sm uppercase tracking-widest text-muted-foreground">
         <li><a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a></li>
+        <li><a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a></li>
         <li><a className="ink-link hover:text-primary" href={resume.url} target="_blank" rel="noreferrer">Resume (PDF)</a></li>
       </ul>
       <form onSubmit={submit} className="mt-16 space-y-8 border-t border-border pt-10">

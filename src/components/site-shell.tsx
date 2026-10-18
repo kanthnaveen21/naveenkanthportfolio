@@ -39,6 +39,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="mt-10 flex gap-5 text-xs uppercase tracking-widest text-muted-foreground">
           <a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a>
           <a className="ink-link hover:text-primary" href="mailto:kanthnaveen21@gmail.com">Email</a>
+          <a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </aside>
       <main className="px-8 py-12 lg:px-16 lg:py-14">
