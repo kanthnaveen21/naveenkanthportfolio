@@ -38,6 +38,25 @@ export function SkillsSection() {
     if (exitTimer.current) clearTimeout(exitTimer.current);
   }, []);
 
+  // While a hover popup is open, close it 200ms after the pointer rests
+  // away from both the skill card and the popup. Leave events alone
+  // flicker here: the dialog overlay covers the pointer when the popup
+  // opens, firing a synthetic leave on the trigger.
+  const popupState = active === null ? "closed" : active.pinned ? "pinned" : "hover";
+  useEffect(() => {
+    if (popupState !== "hover") return;
+    const inside = (rect: DOMRect | undefined, x: number, y: number) =>
+      !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    const onMove = (event: PointerEvent) => {
+      const overPopup = inside(content.current?.getBoundingClientRect(), event.clientX, event.clientY);
+      const overTrigger = inside(trigger.current?.getBoundingClientRect(), event.clientX, event.clientY);
+      if (overPopup || overTrigger) cancelClose();
+      else scheduleClose();
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [popupState]);
+
   const selected = active ? skillDetails[active.id] : null;
   return (
     <section id="skills" aria-label="Skills" className="portfolio-section mx-auto max-w-6xl px-6 py-20">
@@ -64,7 +83,6 @@ export function SkillsSection() {
               }}
               onPointerLeave={() => {
                 clearHover();
-                if (active && !active.pinned && active.id === id) scheduleClose();
               }}
               onClick={event => {
                 clearHover();
