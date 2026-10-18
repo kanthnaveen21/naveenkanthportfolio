@@ -23,6 +23,7 @@ export function AboutSection() {
   const resumeTrigger = useRef<HTMLButtonElement | null>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const popupRef = useRef<HTMLDivElement | null>(null);
 
   const clearHover = () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
@@ -109,9 +110,12 @@ export function AboutSection() {
                 setPopup({ pinned: false });
               }, 300);
             }}
-            onPointerLeave={() => {
+            onPointerLeave={event => {
               clearHover();
-              if (popup && !popup.pinned) scheduleClose();
+              if (!popup || popup.pinned) return;
+              const rect = popupRef.current?.getBoundingClientRect();
+              if (rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return;
+              scheduleClose();
             }}
             onClick={event => {
               clearHover();
@@ -135,7 +139,7 @@ export function AboutSection() {
         </div>
       </div>
       <Dialog open={popup !== null} onOpenChange={open => { if (!open) setPopup(null); }}>
-        {popup !== null && <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg bg-skill-popup p-4 sm:p-6"
+        {popup !== null && <DialogContent ref={popupRef} aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg bg-skill-popup p-4 sm:p-6"
           onPointerEnter={cancelClose}
           onPointerLeave={scheduleClose}
           onPointerDown={pin}
