@@ -93,6 +93,11 @@
 }
 @utility fade-up { animation: fadeUp .7s ease both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@utility page-slide { animation: pageSlide .55s cubic-bezier(.22,.8,.3,1) both; }
+@keyframes pageSlide { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-slide { animation: none; }
+}
 @utility hero-glow {
   background: radial-gradient(circle at 50% 35%, oklch(0.68 0.19 40 / 55%) 0%, oklch(0.45 0.12 40 / 30%) 45%, transparent 72%);
 }
