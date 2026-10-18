@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, PageTitle, projects, head } from "@/components/site-shell";
 
 export const Route = createFileRoute("/work")({
-  head: () => head("Work — Naveen", "Case studies across payments, observability, frontend platforms and machine learning infrastructure."),
+  head: () => head("Work — Naveen Kanth", "BI projects: SAP to SSRS migration, Power BI KPI dashboards, SSIS ETL and MIS reporting."),
   component: Work,
 });
 
