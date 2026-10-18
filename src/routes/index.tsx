@@ -31,7 +31,7 @@ function Index() {
     <SiteShell>
       <section className="relative overflow-hidden border-b border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-0 pt-16 lg:grid-cols-2 lg:pt-24">
-          <div className="pb-16">
+          <div className="anim-slide-l pb-16">
             <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
               <span className="inline-block size-1.5 bg-primary" /> BI Developer · SSRS & Power BI
             </p>
@@ -50,7 +50,7 @@ function Index() {
               Hire me now
             </Link>
           </div>
-          <div className="relative flex justify-center lg:justify-end">
+          <div className="anim-slide-r relative flex justify-center lg:justify-end" style={{ animationDelay: "0.15s" }}>
             <div className="hero-glow absolute inset-0 -z-0" aria-hidden />
             <img
               src={photo.url}
@@ -59,7 +59,7 @@ function Index() {
             />
           </div>
         </div>
-        <p className="pointer-events-none select-none whitespace-nowrap px-6 text-center font-display text-[18vw] leading-[0.8] tracking-wide text-foreground/95 lg:text-[11rem]">
+        <p className="anim-slide-b pointer-events-none select-none whitespace-nowrap px-6 text-center font-display text-[18vw] leading-[0.8] tracking-wide text-foreground/95 lg:text-[11rem]" style={{ animationDelay: "0.3s" }}>
           NAVEEN <span className="text-primary">KANTH</span>
         </p>
       </section>
