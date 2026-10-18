@@ -26,6 +26,9 @@ export function AboutSection() {
     setPage(next);
   };
 
+  const current = resumePages[page] ?? resumePages[0]!;
+
+
   return (
     <section id="about" aria-label="About" className="portfolio-section border-t border-border">
       <PageTitle eyebrow="About" title={<>Hello, I'm <span className="text-primary">Naveen Kanth</span></>} />
