@@ -24,6 +24,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Link
                 key={n.to}
                 to={n.to}
+                activeOptions={{ exact: true }}
                 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary"
               >
                 {n.label}
