@@ -49,16 +49,6 @@ function Index() {
       </section>
 
       <SkillsSection />
-      <section className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-6 py-16">
-          {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l], i) => (
-            <div key={l} className="anim-slide-b" style={{ animationDelay: `${0.3 + i * 0.12}s` }}>
-              <p className="font-display text-6xl text-primary lg:text-7xl">{n}</p>
-              <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{l}</p>
-            </div>
-          ))}
-        </div>
-      </section>
       <AboutSection />
       <ExperienceSection />
       <ProjectsSection />
