@@ -1,7 +1,31 @@
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PageTitle } from "@/components/site-shell";
 import page1 from "@/assets/resume-page-1.png.asset.json";
+import page2 from "@/assets/resume-page-2.png.asset.json";
+
+const resumePages = [
+  {
+    src: page1.url,
+    alt: "Résumé of Naveen Kanth Munagala — page 1: professional summary and skills",
+  },
+  {
+    src: page2.url,
+    alt: "Résumé of Naveen Kanth Munagala — page 2: professional experience",
+  },
+];
 
 export function AboutSection() {
+  const [page, setPage] = useState(0);
+  const [direction, setDirection] = useState<"l" | "r">("r");
+
+  const go = (target: number) => {
+    const next = (target + resumePages.length) % resumePages.length;
+    if (next === page) return;
+    setDirection(next > page ? "r" : "l");
+    setPage(next);
+  };
+
   return (
     <section id="about" aria-label="About" className="portfolio-section border-t border-border">
       <PageTitle eyebrow="About" title={<>Hello, I'm <span className="text-primary">Naveen Kanth</span></>} />
@@ -20,9 +44,39 @@ export function AboutSection() {
           </div>
         </div>
         <div className="self-start">
-          <p className="mb-3 text-xs uppercase tracking-widest text-primary">My résumé</p>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-xs uppercase tracking-widest text-primary">My résumé</p>
+            <div className="flex items-center gap-2">
+              <span aria-live="polite" className="text-xs tabular-nums text-muted-foreground">
+                Page {page + 1} / {resumePages.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => go(page - 1)}
+                aria-label="Previous résumé page"
+                className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(page + 1)}
+                aria-label="Next résumé page"
+                className="grid h-8 w-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
           <div className="overflow-hidden rounded-2xl border border-border">
-            <img src={page1.url} alt="Résumé of Naveen Kanth Munagala" loading="lazy" className="w-full bg-card object-contain" draggable={false} />
+            <img
+              key={page}
+              src={resumePages[page].src}
+              alt={resumePages[page].alt}
+              loading="lazy"
+              draggable={false}
+              className={`w-full bg-card object-contain ${direction === "r" ? "anim-slide-r" : "anim-slide-l"}`}
+            />
           </div>
         </div>
       </div>
