@@ -15,8 +15,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
     });
     const update = () => {
       setShowTop(window.scrollY > 400);
-      const marker = 100;
-      const current = [...elements].reverse().find(element => element.getBoundingClientRect().top <= marker);
+      const marker = Math.max(100, window.innerHeight * 0.4);
+      const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atBottom ? elements.at(-1) : [...elements].reverse().find(element => element.getBoundingClientRect().top <= marker);
       const id = current?.id;
       const section = portfolioSections.find(section => section.id === id);
       setActive(section?.id ?? "home");
