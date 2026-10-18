@@ -1,29 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SiteShell, PageTitle, projects, head } from "@/components/site-shell";
+import { SiteShell, PageTitle, companies, head } from "@/components/site-shell";
 
 export const Route = createFileRoute("/work")({
-  head: () => head("Work — Naveen Kanth", "BI projects: SAP to SSRS migration, Power BI KPI dashboards, SSIS ETL and MIS reporting."),
+  head: () => head("Work — Naveen Kanth", "Company-wise detail of BI work at Clover Infotech, PhysicsWallah and Cognizant: SAP migration, Power BI dashboards, SSIS ETL and MIS reporting."),
   component: Work,
 });
 
 function Work() {
   return (
     <SiteShell>
-      <PageTitle eyebrow="Selected projects" title={<>Work, <span className="text-primary">in detail</span></>} />
+      <PageTitle eyebrow="Company-wise work" title={<>Work, <span className="text-primary">in detail</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
-        {projects.map((p, i) => (
-          <article key={p.title} className="border-b border-border py-10">
-            <div className="flex items-baseline justify-between gap-4">
+        {companies.map((c, i) => (
+          <section key={c.name} className="border-b border-border py-14 last:border-b-0">
+            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <span className="font-display text-xl text-primary">0{i + 1}</span>
-              <span className="text-sm uppercase tracking-widest text-muted-foreground">{p.year}</span>
+              <h2 className="font-display text-5xl tracking-wide text-foreground lg:text-6xl">{c.name}</h2>
+              <span className="text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">{c.role}</span>
             </div>
-            <h2 className="mt-3 font-display text-5xl tracking-wide text-foreground">{p.title}</h2>
-            <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
-              <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">Role</dt><dd className="mt-1">{p.role}</dd></div>
-              <div className="sm:col-span-2"><dt className="text-xs uppercase tracking-widest text-muted-foreground">Stack</dt><dd className="mt-1">{p.stack}</dd></div>
-            </dl>
-            <p className="mt-6 leading-relaxed text-muted-foreground">{p.outcome}</p>
-          </article>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{c.intro}</p>
+
+            <div className="mt-10 grid gap-x-12 gap-y-9 lg:grid-cols-2">
+              {c.work.map((w, j) => (
+                <article
+                  key={w.title}
+                  className={`border-l-2 border-border pl-5 transition-colors hover:border-primary${
+                    j === c.work.length - 1 && c.work.length % 2 === 1 ? " lg:col-span-2" : ""
+                  }`}
+                >
+                  <h3 className="font-display text-2xl tracking-wide text-foreground">{w.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.detail}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-9 flex flex-wrap gap-2">
+              {c.tools.map((t) => (
+                <span key={t} className="rounded-full border border-border px-3 py-1 text-[11px] uppercase tracking-widest text-muted-foreground">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {c.award ? (
+              <p className="mt-8 flex items-start gap-3 border border-primary/30 bg-primary/5 p-5 text-sm leading-relaxed text-foreground">
+                <span className="mt-1 inline-block size-1.5 shrink-0 bg-primary" aria-hidden />
+                {c.award}
+              </p>
+            ) : null}
+          </section>
         ))}
       </div>
     </SiteShell>
