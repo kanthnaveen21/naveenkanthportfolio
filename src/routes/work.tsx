@@ -21,8 +21,13 @@ function Work() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{c.intro}</p>
 
             <div className="mt-10 grid gap-x-12 gap-y-9 lg:grid-cols-2">
-              {c.work.map((w) => (
-                <article key={w.title} className="border-l-2 border-border pl-5 transition-colors hover:border-primary">
+              {c.work.map((w, j) => (
+                <article
+                  key={w.title}
+                  className={`border-l-2 border-border pl-5 transition-colors hover:border-primary${
+                    j === c.work.length - 1 && c.work.length % 2 === 1 ? " lg:col-span-2" : ""
+                  }`}
+                >
                   <h3 className="font-display text-2xl tracking-wide text-foreground">{w.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.detail}</p>
                 </article>
