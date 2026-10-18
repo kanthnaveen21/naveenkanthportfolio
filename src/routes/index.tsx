@@ -30,24 +30,28 @@ function Index() {
   return (
     <SiteShell>
       <section className="relative overflow-hidden border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-0 pt-6 lg:grid-cols-2 lg:gap-10 lg:px-6 lg:pt-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-4 px-5 pb-0 pt-6 lg:gap-10 lg:px-6 lg:pt-24">
           <div className="pb-6 lg:pb-16">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+            <p className="flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-primary lg:text-xs lg:tracking-[0.25em]">
               <span className="inline-block size-1.5 bg-primary" /> BI Developer · SSRS & Power BI
+
             </p>
-            <h1 className="mt-3 font-display text-5xl leading-[0.88] tracking-wide text-foreground lg:mt-6 lg:text-8xl">
+            <h1 className="mt-2 font-display text-2xl leading-[0.9] tracking-wide text-foreground lg:mt-6 lg:text-8xl">
               Data that<br />
               <span className="text-muted-foreground/60">turns visitors</span><br />
               <span className="text-muted-foreground/60">into </span>decisions
+
             </h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground lg:mt-8 lg:text-lg">
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-muted-foreground lg:mt-8 lg:text-lg">
               I build Power BI dashboards and SSRS reports teams rely on daily. Scroll on to see the work behind them.
             </p>
+
             <Link
               to="/contact"
-              className="mt-5 inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:scale-105 lg:mt-10 lg:px-8 lg:py-4 lg:text-sm"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-transform hover:scale-105 lg:mt-10 lg:gap-3 lg:px-8 lg:py-4 lg:text-sm"
             >
               Hire me now
+
             </Link>
           </div>
           <div className="relative flex justify-center lg:justify-end">
@@ -55,8 +59,9 @@ function Index() {
             <img
               src={photo.url}
               alt="Portrait of Naveen Kanth"
-              className="relative w-full max-w-[180px] rounded-t-full object-cover lg:max-w-md"
+              className="relative w-full max-w-[150px] rounded-t-full object-cover lg:max-w-md"
             />
+
           </div>
         </div>
         <p className="pointer-events-none select-none whitespace-nowrap px-5 text-center font-display text-[13vw] leading-[0.8] tracking-wide text-foreground/95 lg:px-6 lg:text-[11rem]">
