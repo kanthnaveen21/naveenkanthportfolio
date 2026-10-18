@@ -111,10 +111,12 @@ export function AboutSection() {
               }, 300);
             }}
             onPointerLeave={event => {
+              console.log("DBG trigger leave", JSON.stringify({ popup, x: event.clientX, y: event.clientY, rt: event.relatedTarget?.tagName ?? null, hasRef: !!popupRef.current, rect: popupRef.current?.getBoundingClientRect() ?? null }));
               clearHover();
               if (!popup || popup.pinned) return;
               const rect = popupRef.current?.getBoundingClientRect();
               if (rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return;
+              console.log("DBG scheduleClose from trigger");
               scheduleClose();
             }}
             onClick={event => {
@@ -141,7 +143,7 @@ export function AboutSection() {
       <Dialog open={popup !== null} onOpenChange={open => { if (!open) setPopup(null); }}>
         {popup !== null && <DialogContent ref={popupRef} aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg bg-skill-popup p-4 sm:p-6"
           onPointerEnter={cancelClose}
-          onPointerLeave={scheduleClose}
+          onPointerLeave={event => { console.log("DBG dialog leave", JSON.stringify({ x: event.clientX, y: event.clientY, rt: event.relatedTarget?.tagName ?? null })); scheduleClose(); }}
           onPointerDown={pin}
           onPointerDownOutside={event => {
             const original = event.detail.originalEvent;
