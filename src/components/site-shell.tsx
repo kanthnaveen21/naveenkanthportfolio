@@ -54,7 +54,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <div className="flex gap-6">
             <a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a>
             <a className="ink-link hover:text-primary" href="mailto:kanthnaveen21@gmail.com">Email</a>
-            <a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="ink-link hover:text-primary" href="https://www.linkedin.com/in/naveen-m-307b6b1b7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </footer>
