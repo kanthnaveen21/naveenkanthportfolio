@@ -79,7 +79,7 @@ function Index() {
           ))}
         </div>
       </section>
-
+      <section className="border-t border-border">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-6 py-16">
           {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l]) => (
             <div key={l}>
