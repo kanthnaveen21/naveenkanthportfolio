@@ -74,8 +74,9 @@ export function AboutSection() {
           <div className="overflow-hidden rounded-2xl border border-border">
             <img
               key={page}
-              src={resumePages[page].src}
-              alt={resumePages[page].alt}
+              src={current.src}
+              alt={current.alt}
+
               loading="lazy"
               draggable={false}
               className={`w-full bg-card object-contain ${direction === "r" ? "anim-slide-r" : "anim-slide-l"}`}
