@@ -5,6 +5,7 @@ const nav = [
   { to: "/about", label: "About" },
   { to: "/experience", label: "Experience" },
   { to: "/work", label: "Works" },
+  { to: "/projects", label: "Projects" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -35,12 +36,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
             Let's talk
           </Link>
         </div>
-        <nav className="flex items-center justify-center gap-6 border-t border-border px-6 py-2 md:hidden">
+        <nav className="flex items-center justify-center gap-3 border-t border-border px-3 py-2 sm:gap-6 md:hidden">
           {nav.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground data-[status=active]:text-primary"
+              className="text-[10px] font-medium uppercase tracking-normal text-muted-foreground data-[status=active]:text-primary sm:text-[11px] sm:tracking-[0.2em]"
             >
               {n.label}
             </Link>
