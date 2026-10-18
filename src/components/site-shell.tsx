@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const nav = [
+  { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/experience", label: "Experience" },
   { to: "/work", label: "Works" },
@@ -23,6 +24,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Link
                 key={n.to}
                 to={n.to}
+                activeOptions={{ exact: true }}
                 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary"
               >
                 {n.label}
@@ -45,6 +47,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link
               key={n.to}
               to={n.to}
+              activeOptions={{ exact: true }}
               className="text-[10px] font-medium uppercase tracking-normal text-muted-foreground data-[status=active]:text-primary sm:text-[11px] sm:tracking-[0.2em]"
             >
               {n.label}
