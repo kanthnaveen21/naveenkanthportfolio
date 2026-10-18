@@ -23,23 +23,15 @@ export function SkillsSection() {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
   };
   const pin = () => setActive(current => current ? { ...current, pinned: true } : null);
+  const cancelClose = () => {
+    if (exitTimer.current) clearTimeout(exitTimer.current);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    exitTimer.current = setTimeout(() => setActive(current => current?.pinned ? current : null), 200);
+  };
 
-  useEffect(() => {
-    if (!active || active.pinned) return;
-    const move = (event: PointerEvent) => {
-      const inside = [trigger.current, content.current].some(element => {
-        const rect = element?.getBoundingClientRect();
-        return rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
-      });
-      if (exitTimer.current) clearTimeout(exitTimer.current);
-      if (!inside) exitTimer.current = setTimeout(() => setActive(current => current?.pinned ? current : null), 350);
-    };
-    document.addEventListener("pointermove", move);
-    return () => {
-      document.removeEventListener("pointermove", move);
-      if (exitTimer.current) clearTimeout(exitTimer.current);
-    };
-  }, [active]);
+  useEffect(() => cancelClose, []);
 
   useEffect(() => () => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
@@ -70,7 +62,10 @@ export function SkillsSection() {
                   setActive({ id, pinned: false });
                 }, 300);
               }}
-              onPointerLeave={clearHover}
+              onPointerLeave={() => {
+                clearHover();
+                if (active && !active.pinned && active.id === id) scheduleClose();
+              }}
               onClick={event => {
                 clearHover();
                 trigger.current = event.currentTarget;
@@ -86,6 +81,8 @@ export function SkillsSection() {
       <Dialog open={active !== null} onOpenChange={open => { if (!open) setActive(null); }}>
         {selected && <DialogContent ref={content} aria-describedby={undefined} className="skill-dialog max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg bg-skill-popup p-6 sm:p-8"
           onPointerDown={pin}
+          onPointerEnter={cancelClose}
+          onPointerLeave={scheduleClose}
           onPointerDownOutside={event => {
             const original = event.detail.originalEvent;
             const rect = trigger.current?.getBoundingClientRect();
