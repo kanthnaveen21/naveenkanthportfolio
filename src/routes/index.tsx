@@ -41,7 +41,7 @@ function Index() {
               <span className="text-muted-foreground/60">into </span>decisions
             </h1>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-              Around 4 years in SQL Server and Power BI — interactive dashboards, data modelling, ETL workflows and KPI reporting that teams actually use.
+              I build Power BI dashboards and SSRS reports teams rely on daily. Scroll on to see the work behind them.
             </p>
             <Link
               to="/contact"
