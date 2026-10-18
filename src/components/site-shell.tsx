@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Moon, Sun } from "lucide-react";
 
 const nav = [
   { to: "/about", label: "About" },
@@ -28,13 +29,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 border border-border px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:border-primary hover:text-primary"
-          >
-            <span className="flex size-5 items-center justify-center bg-primary text-[10px] text-primary-foreground">→</span>
-            Let's talk
-          </Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 border border-border px-4 py-2 text-xs font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <span className="flex size-5 items-center justify-center bg-primary text-[10px] text-primary-foreground">→</span>
+              Let's talk
+            </Link>
+          </div>
         </div>
         <nav className="flex items-center justify-center gap-3 border-t border-border px-3 py-2 sm:gap-6 md:hidden">
           {nav.map((n) => (
@@ -201,4 +205,35 @@ export function head(title: string, description: string) {
       { name: "twitter:card", content: "summary_large_image" },
     ],
   };
+}
+
+function ThemeToggle() {
+  const [light, setLight] = useState(false);
+
+  useEffect(() => {
+    setLight(document.documentElement.classList.contains("light"));
+  }, []);
+
+  const toggle = () => {
+    const next = !light;
+    setLight(next);
+    document.documentElement.classList.toggle("light", next);
+    try {
+      localStorage.setItem("theme", next ? "light" : "dark");
+    } catch {
+      // storage unavailable — theme just won't persist
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      title={light ? "Switch to dark mode" : "Switch to light mode"}
+      className="inline-flex size-10 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+    >
+      {light ? <Moon className="size-4" /> : <Sun className="size-4" />}
+    </button>
+  );
 }
