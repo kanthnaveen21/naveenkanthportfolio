@@ -9,9 +9,6 @@ import looker from "@/assets/skills/looker.png";
 import modelling from "@/assets/skills/modelling.png";
 import excel from "@/assets/skills/excel.png";
 import sap from "@/assets/skills/sap.png";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 
 const skills = [
   { name: "MS SQL / T-SQL", desc: "Queries, stored procedures, tuning", img: sql },
