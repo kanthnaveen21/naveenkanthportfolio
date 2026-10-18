@@ -9,9 +9,6 @@ import looker from "@/assets/skills/looker.png";
 import modelling from "@/assets/skills/modelling.png";
 import excel from "@/assets/skills/excel.png";
 import sap from "@/assets/skills/sap.png";
-import { ProjectShowcase } from "@/components/project-showcase";
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 
 const skills = [
   { name: "MS SQL / T-SQL", desc: "Queries, stored procedures, tuning", img: sql },
@@ -82,18 +79,6 @@ function Index() {
           ))}
         </div>
       </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary"><span className="inline-block size-1.5 bg-primary" /> What I've built</p>
-          <div className="mt-4 mb-10 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-6xl text-foreground">Projects</h2>
-            <Button asChild variant="outline"><Link to="/projects">View project & files<ArrowUpRight /></Link></Button>
-          </div>
-          <ProjectShowcase />
-        </div>
-      </section>
-
       <section className="border-t border-border">
         <div className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-6 py-16">
           {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l]) => (
