@@ -16,11 +16,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Portfolio — 2026</p>
           <Link to="/" className="mt-6 block font-serif text-6xl leading-none text-primary lg:text-7xl">
-            Naveen<span className="italic">.</span>
+            Naveen Kanth<span className="italic">.</span>
           </Link>
-          <p className="mt-4 font-serif text-2xl italic text-foreground">Senior Software Engineer</p>
+          <p className="mt-4 font-serif text-2xl italic text-foreground">Senior Software Engineer · BI Developer</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            I design and build reliable, scalable systems — from distributed backends to calm, fast interfaces.
+            Around 4 years turning complex data into clear insight with SQL Server, SSRS, SSIS and Power BI.
           </p>
           <nav className="mt-10 flex flex-wrap gap-x-6 gap-y-3 lg:flex-col">
             {nav.map((n, i) => (
@@ -37,9 +37,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
         <div className="mt-10 flex gap-5 text-xs uppercase tracking-widest text-muted-foreground">
-          <a className="ink-link hover:text-primary" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-          <a className="ink-link hover:text-primary" href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="ink-link hover:text-primary" href="mailto:hello@naveen.dev">Email</a>
+          <a className="ink-link hover:text-primary" href="tel:+918331865517">+91 83318 65517</a>
+          <a className="ink-link hover:text-primary" href="mailto:kanthnaveen21@gmail.com">Email</a>
         </div>
       </aside>
       <main className="px-8 py-12 lg:px-16 lg:py-14">
@@ -59,10 +58,10 @@ export function PageTitle({ eyebrow, title }: { eyebrow: string; title: ReactNod
 }
 
 export const projects = [
-  { title: "Realtime Payments Ledger", role: "Tech Lead", year: "2025", stack: "Go · Kafka · Postgres", outcome: "Processed 40M+ transactions/month with 99.99% uptime and cut reconciliation time by 80%." },
-  { title: "Observability Platform", role: "Senior Engineer", year: "2024", stack: "TypeScript · OpenTelemetry · ClickHouse", outcome: "Unified logs, traces and metrics for 120 services; reduced incident resolution time by 45%." },
-  { title: "Design System & Web Platform", role: "Frontend Architect", year: "2023", stack: "React · TanStack · Storybook", outcome: "Shipped a shared component library used by 9 product teams, halving UI build time." },
-  { title: "ML Feature Store", role: "Senior Engineer", year: "2022", stack: "Python · Spark · Redis", outcome: "Served features at sub-10ms latency to recommendation models used by 5M users." },
+  { title: "SAP to SSRS & Power BI Migration", role: "Senior Software Engineer · Clover Infotech", year: "2026", stack: "SSRS · Power BI · MS SQL · Snowflake", outcome: "Migrating SAP reports to SSRS and Power BI — redevelopment, data validation and output reconciliation, with role-based Row-Level Security and automated email subscriptions." },
+  { title: "Vidyapeeth Centre Analytics", role: "Associate · PhysicsWallah", year: "2026", stack: "Power BI · Pandas · Google Sheets · Salesforce", outcome: "KPI dashboards for four education centres tracking enrolments, revenue collection and attendance, plus Salesforce analysis of counsellor and marketing productivity." },
+  { title: "Production & Quality Dashboards", role: "PE · Cognizant", year: "2025", stack: "Power BI · Looker Studio · DAX · SQL", outcome: "Interactive dashboards for production, quality and management teams — recognised for Excellent Performance in June 2025." },
+  { title: "Multi-source ETL & MIS Reporting", role: "PE · Cognizant", year: "2024", stack: "SSIS · SQL Server · Power BI Gateway", outcome: "SSIS packages loading multi-source data into SQL Server, feeding MBR/QBR/YBR reviews and team performance scorecards with scheduled refreshes." },
 ];
 
 export function head(title: string, description: string) {

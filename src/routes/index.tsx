@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell, projects, head } from "@/components/site-shell";
 
 export const Route = createFileRoute("/")({
-  head: () => head("Naveen — Senior Software Engineer", "Portfolio of Naveen, a senior software engineer building scalable systems and thoughtful products."),
+  head: () => head("Naveen Kanth — SSRS & Power BI Developer", "Portfolio of Naveen Kanth Munagala, senior software engineer specialising in SQL Server, SSRS, SSIS and Power BI."),
   component: Index,
 });
 
@@ -11,10 +11,10 @@ function Index() {
     <SiteShell>
       <section className="border-b border-border pb-14">
         <h1 className="font-serif text-5xl leading-[1.05] text-primary lg:text-7xl">
-          Engineering software that is <span className="italic">quietly</span> excellent.
+          Turning complex data into <span className="italic">clear</span> decisions.
         </h1>
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          10+ years building payment systems, developer platforms and product interfaces. I care about clear architecture, strong teams and code that ages well.
+          Around 4 years in SQL Server and Power BI — interactive dashboards, data modelling, ETL workflows and KPI reporting that teams actually use.
         </p>
       </section>
       <section className="py-14">
@@ -33,7 +33,7 @@ function Index() {
         ))}
       </section>
       <section className="grid grid-cols-3 gap-6 border-t border-border pt-10">
-        {[["10+", "Years"], ["40+", "Systems shipped"], ["25", "Engineers mentored"]].map(([n, l]) => (
+        {[["4", "Years in BI"], ["3", "Companies"], ["2025", "Excellence award"]].map(([n, l]) => (
           <div key={l}>
             <p className="font-serif text-5xl text-primary">{n}</p>
             <p className="mt-2 text-xs uppercase tracking-widest text-muted-foreground">{l}</p>
