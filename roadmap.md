@@ -1,5 +1,5 @@
 # Tasks
-- [ ] Restyle both résumé preview pages to match the portfolio and verify arrows, themes and original PDF download.
+- [x] Restyle both résumé preview pages to match the portfolio and verify arrows, themes and original PDF download.
 - [x] Add supplied skill details and accessible hover/click/tap popups.
 - [x] Verify popup interactions and desktop/mobile presentation.
 - [x] Combine all requested sections into one continuous page and preserve old URLs as redirects.
