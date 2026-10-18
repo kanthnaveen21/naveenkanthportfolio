@@ -142,7 +142,7 @@ function useLenisSmooth() {
     let cancelled = false;
 
     (async () => {
-      const { Lenis } = await import("lenis");
+      const { default: Lenis } = await import("lenis");
       if (cancelled) return;
       lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
       const loop = (time: number) => {
