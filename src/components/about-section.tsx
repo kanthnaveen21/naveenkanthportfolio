@@ -44,6 +44,25 @@ export function AboutSection() {
     if (exitTimer.current) clearTimeout(exitTimer.current);
   }, []);
 
+  // While a hover popup is open, close it 200ms after the pointer rests
+  // away from both the résumé card and the popup. Leave events alone
+  // flicker here: the dialog overlay covers the pointer when the popup
+  // opens, firing a synthetic leave on the trigger.
+  const popupState = popup === null ? "closed" : popup.pinned ? "pinned" : "hover";
+  useEffect(() => {
+    if (popupState !== "hover") return;
+    const inside = (rect: DOMRect | undefined, x: number, y: number) =>
+      !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+    const onMove = (event: PointerEvent) => {
+      const overPopup = inside(popupRef.current?.getBoundingClientRect(), event.clientX, event.clientY);
+      const overTrigger = inside(resumeTrigger.current?.getBoundingClientRect(), event.clientX, event.clientY);
+      if (overPopup || overTrigger) cancelClose();
+      else scheduleClose();
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [popupState]);
+
   const go = (target: number) => {
     const next = (target + resumePages.length) % resumePages.length;
     if (next === page) return;
@@ -110,14 +129,8 @@ export function AboutSection() {
                 setPopup({ pinned: false });
               }, 300);
             }}
-            onPointerLeave={event => {
-              console.log("DBG trigger leave", JSON.stringify({ popup, x: event.clientX, y: event.clientY, rt: event.relatedTarget?.tagName ?? null, hasRef: !!popupRef.current, rect: popupRef.current?.getBoundingClientRect() ?? null }));
+            onPointerLeave={() => {
               clearHover();
-              if (!popup || popup.pinned) return;
-              const rect = popupRef.current?.getBoundingClientRect();
-              if (rect && event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) return;
-              console.log("DBG scheduleClose from trigger");
-              scheduleClose();
             }}
             onClick={event => {
               clearHover();
@@ -143,7 +156,7 @@ export function AboutSection() {
       <Dialog open={popup !== null} onOpenChange={open => { if (!open) setPopup(null); }}>
         {popup !== null && <DialogContent ref={popupRef} aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-lg bg-skill-popup p-4 sm:p-6"
           onPointerEnter={cancelClose}
-          onPointerLeave={event => { console.log("DBG dialog leave", JSON.stringify({ x: event.clientX, y: event.clientY, rt: event.relatedTarget?.tagName ?? null })); scheduleClose(); }}
+          onPointerLeave={scheduleClose}
           onPointerDown={pin}
           onPointerDownOutside={event => {
             const original = event.detail.originalEvent;
