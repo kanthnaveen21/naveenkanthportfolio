@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUp, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUp, Briefcase, FolderOpen, House, Mail, Menu, Moon, Sparkles, Sun, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { portfolioSections, type PortfolioSectionId } from "@/lib/portfolio-navigation";
 
@@ -77,6 +77,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="absolute inset-x-0 top-full grid border-b border-border bg-background px-4 py-3 lg:hidden">{links}</nav>}
       </header>
       <main>{children}</main>
+      <nav aria-label="Quick section navigation" className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col gap-3 md:flex">
+        {portfolioSections.map((s) => {
+          const Icon = { home: House, skills: Sparkles, about: User, experience: Briefcase, projects: FolderOpen, contact: Mail }[s.id];
+          const on = active === s.id;
+          return (
+            <a key={s.id} href={`#${s.id}`} title={s.label} aria-label={s.label} aria-current={on ? "true" : undefined}
+              className={`group relative grid size-11 place-items-center rounded-full border shadow-lg transition-all hover:-translate-x-1 hover:border-primary hover:text-primary ${on ? "border-primary bg-primary text-primary-foreground hover:text-primary-foreground" : "border-border bg-card text-muted-foreground"}`}>
+              <Icon className="size-5" aria-hidden="true" />
+              <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-card px-2 py-1 text-xs uppercase tracking-widest text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100">{s.label}</span>
+            </a>
+          );
+        })}
+      </nav>
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs uppercase tracking-widest text-muted-foreground">
           <span>© 2026 Naveen Kanth Munagala</span>
@@ -87,7 +100,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
-      {showTop && <Button asChild size="icon" className="fixed bottom-6 right-6 z-30 size-11" title="Back to top">
+      {showTop && <Button asChild size="icon" className="fixed bottom-6 right-4 z-30 size-11" title="Back to top">
         <a href="#home" aria-label="Back to top"><ArrowUp /></a>
       </Button>}
     </div>
