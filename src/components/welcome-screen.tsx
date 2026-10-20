@@ -126,8 +126,8 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
 
           <button type="button" onClick={() => enter("projects")} className={`${card} sm:col-span-2 lg:col-span-1`}>
             <span className={chip}>Featured project</span>
-            <p className="mt-4 font-medium text-foreground">{slides[slide].title}</p>
-            <p className="text-sm text-muted-foreground">{slides[slide].kind}</p>
+            <p className="mt-4 font-medium text-foreground">{slides[slide]?.title}</p>
+            <p className="text-sm text-muted-foreground">{slides[slide]?.kind}</p>
             <div className="relative mx-auto mt-4 h-28 w-full max-w-[220px] overflow-hidden rounded-xl border border-border bg-background" aria-hidden="true">
               {slides.map((sl, i) => (
                 <img key={sl.src} src={sl.src} alt="" className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`} />
