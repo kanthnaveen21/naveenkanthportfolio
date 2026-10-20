@@ -13,4 +13,3 @@
 - Keep project carousels and downloads in the shared ProjectShowcase component so the supplied assets have one presentation implementation.
 - Use native CSS smooth scrolling and IntersectionObserver section tracking; avoid a second scroll engine that overrides native anchor behavior.
 - Keep editable skill details in a browser-safe data object and render them through one SkillsSection with Radix Dialog, so hover and pinned views share accessible focus and dismissal behavior.
-- Render the themed résumé preview in ResumePreview using semantic theme tokens, separately from the original PDF download, so both site themes stay consistent without altering the supplied document.
