@@ -58,10 +58,9 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
               Naveen Kanth!
             </span>
             <span className="anim-slide-r block" style={{ animationDelay: "0.1s" }}>
-              <span className="text-muted-foreground/50">I'm a </span>BI Developer<span className="text-muted-foreground/50"> at</span>
+              <span className="text-muted-foreground/50">I'm a </span><span className="text-primary">BI Developer.</span>
             </span>
             <span className="anim-slide-l flex flex-wrap items-center gap-x-6 gap-y-3" style={{ animationDelay: "0.2s" }}>
-              <span className="text-primary">Clover Infotech.</span>
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-sans text-sm font-medium tracking-normal text-foreground">
                 <span className="relative flex size-2.5">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
