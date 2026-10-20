@@ -19,7 +19,7 @@ const skills = {
 export function ExperienceSection() {
   return (
     <section id="experience" aria-label="Experience" className="portfolio-section border-t border-border">
-      <PageTitle eyebrow="Career" title={<>Four years of <span className="text-primary">data stories</span></>} />
+      <PageTitle eyebrow="Career" title={<>My data journey <span className="text-primary">so far</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
         <ol>
           {roles.map((r) => (
