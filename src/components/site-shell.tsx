@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUp, Briefcase, FolderOpen, House, Mail, Menu, Moon, Sparkles, Sun, User, X } from "lucide-react";
+import { ArrowUp, Briefcase, FolderOpen, House, Linkedin, Mail, Menu, Moon, Sparkles, Sun, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { portfolioSections, type PortfolioSectionId } from "@/lib/portfolio-navigation";
 
@@ -89,6 +89,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </a>
           );
         })}
+        <a href="https://www.linkedin.com/in/naveen-m-307b6b1b7/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn (opens in a new tab)"
+          className="group relative grid size-11 place-items-center rounded-full border border-border bg-card text-muted-foreground shadow-lg transition-all hover:-translate-x-1 hover:border-primary hover:text-primary">
+          <Linkedin className="size-5" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-card px-2 py-1 text-xs uppercase tracking-widest text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100">LinkedIn</span>
+        </a>
       </nav>
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs uppercase tracking-widest text-muted-foreground">
