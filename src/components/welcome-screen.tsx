@@ -51,7 +51,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
         </header>
 
         <section className="mt-14 sm:mt-20">
-          <h1 className="font-display text-6xl leading-[1.05] tracking-wide text-foreground sm:text-7xl lg:text-8xl">
+          <h1 className="font-display text-5xl leading-[1.05] tracking-wide text-foreground sm:text-7xl lg:text-8xl">
             <span className="anim-slide-l block">
               Hi, I'm{" "}
               <img src={photo.url} alt="" className="mx-1 inline-block size-14 -translate-y-1 rounded-2xl border-2 border-card object-cover align-middle shadow-lg sm:size-20" />{" "}
