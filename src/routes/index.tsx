@@ -4,6 +4,8 @@ import { ProjectsSection } from "@/components/projects-section";
 import { ContactSection } from "@/components/contact-section";
 import { SkillsSection } from "@/components/skills-section";
 import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { WelcomeScreen } from "@/components/welcome-screen";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, head } from "@/components/site-shell";
 import photo from "@/assets/naveen.jpg.asset.json";
@@ -14,7 +16,25 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [showWelcome, setShowWelcome] = useState(true);
+
+  // Visitors arriving on a section link (e.g. /#projects) go straight to the portfolio.
+  useEffect(() => {
+    if (window.location.hash && window.location.hash !== "#welcome") setShowWelcome(false);
+  }, []);
+
+  const enterPortfolio = (section: string) => {
+    setShowWelcome(false);
+    requestAnimationFrame(() => {
+      const el = document.getElementById(section);
+      if (section === "home" || !el) window.scrollTo({ top: 0, behavior: "instant" });
+      else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  };
+
   return (
+    <>
+    {showWelcome && <WelcomeScreen onEnter={enterPortfolio} />}
     <SiteShell>
       <section id="home" aria-label="Home" className="portfolio-section relative overflow-hidden border-b border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-0 pt-16 lg:grid-cols-2 lg:pt-24">
@@ -54,5 +74,6 @@ function Index() {
       <ProjectsSection />
       <ContactSection />
     </SiteShell>
+    </>
   );
 }
