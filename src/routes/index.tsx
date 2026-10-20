@@ -4,7 +4,7 @@ import { ProjectsSection } from "@/components/projects-section";
 import { ContactSection } from "@/components/contact-section";
 import { SkillsSection } from "@/components/skills-section";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { WelcomeScreen } from "@/components/welcome-screen";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell, head } from "@/components/site-shell";
@@ -17,11 +17,6 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [showWelcome, setShowWelcome] = useState(true);
-
-  // Visitors arriving on a section link (e.g. /#projects) go straight to the portfolio.
-  useEffect(() => {
-    if (window.location.hash && window.location.hash !== "#welcome") setShowWelcome(false);
-  }, []);
 
   const enterPortfolio = (section: string) => {
     setShowWelcome(false);
