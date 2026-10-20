@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Download, Linkedin, Mail, Phone } from "lucide-react";
+import resume from "@/assets/resume.pdf.asset.json";
 import { Button } from "@/components/ui/button";
 import photo from "@/assets/naveen.jpg.asset.json";
 import walmart from "@/assets/projects/walmart-welcome.png.asset.json";
@@ -112,9 +113,26 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
           </button>
         </section>
 
-        <footer className="mt-10 flex items-center gap-2 text-sm text-muted-foreground">
-          <Mail className="size-4 text-primary" aria-hidden="true" />
-          <a href="mailto:kanthnaveen21@gmail.com" className="ink-link hover:text-primary">kanthnaveen21@gmail.com</a>
+        <footer className="mt-10 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <li className="flex items-center gap-2">
+              <Mail className="size-4 text-primary" aria-hidden="true" />
+              <a href="mailto:kanthnaveen21@gmail.com" className="ink-link hover:text-primary">kanthnaveen21@gmail.com</a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="size-4 text-primary" aria-hidden="true" />
+              <a href="tel:+918331865517" className="ink-link hover:text-primary">+91 83318 65517</a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Linkedin className="size-4 text-primary" aria-hidden="true" />
+              <a href="https://www.linkedin.com/in/naveen-m-307b6b1b7/" target="_blank" rel="noopener noreferrer" className="ink-link hover:text-primary">LinkedIn</a>
+            </li>
+          </ul>
+          <Button asChild variant="outline" className="self-start rounded-full">
+            <a href={resume.url} download="Naveen_Kanth_Resume.pdf">
+              <Download className="size-4" aria-hidden="true" /> Download résumé
+            </a>
+          </Button>
         </footer>
       </div>
     </div>
