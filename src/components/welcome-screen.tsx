@@ -4,6 +4,18 @@ import resume from "@/assets/resume.pdf.asset.json";
 import { Button } from "@/components/ui/button";
 import photo from "@/assets/naveen.jpg.asset.json";
 import walmart from "@/assets/projects/walmart-welcome.png.asset.json";
+import walmartExec from "@/assets/projects/walmart-executive.png.asset.json";
+import walmartProduct from "@/assets/projects/walmart-product.png.asset.json";
+import walmartCustomer from "@/assets/projects/walmart-customer.png.asset.json";
+import excel from "@/assets/projects/excel-dashboard.png.asset.json";
+
+const slides = [
+  { src: walmart.url, title: "Walmart-style Retail Analytics", kind: "Power BI · Welcome page" },
+  { src: walmartExec.url, title: "Walmart-style Retail Analytics", kind: "Power BI · Executive overview" },
+  { src: walmartProduct.url, title: "Walmart-style Retail Analytics", kind: "Power BI · Product details" },
+  { src: walmartCustomer.url, title: "Walmart-style Retail Analytics", kind: "Power BI · Customer insights" },
+  { src: excel.url, title: "Interactive Excel Sales Dashboard", kind: "Excel dashboard" },
+];
 
 const roles = [
   ["Senior Software Engineer", "Clover Infotech"],
@@ -16,6 +28,13 @@ const tools = ["Power BI", "SSRS", "SSIS", "SQL Server", "DAX", "Power Query", "
 /** Full-screen welcome page shown before the portfolio; `onEnter` reveals the portfolio at a section. */
 export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void }) {
   const [leaving, setLeaving] = useState(false);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setSlide((i) => (i + 1) % slides.length), 3000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -107,9 +126,18 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
 
           <button type="button" onClick={() => enter("projects")} className={`${card} sm:col-span-2 lg:col-span-1`}>
             <span className={chip}>Featured project</span>
-            <p className="mt-4 font-medium text-foreground">Walmart-style Retail Analytics</p>
-            <p className="text-sm text-muted-foreground">Power BI dashboard</p>
-            <img src={walmart.url} alt="Walmart-style Retail Analytics welcome page" className="mt-4 aspect-video w-full rounded-xl border border-border object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            <p className="mt-4 font-medium text-foreground">{slides[slide]?.title}</p>
+            <p className="text-sm text-muted-foreground">{slides[slide]?.kind}</p>
+            <div className="relative mx-auto mt-4 h-28 w-full max-w-[220px] overflow-hidden rounded-xl border border-border bg-background" aria-hidden="true">
+              {slides.map((sl, i) => (
+                <img key={sl.src} src={sl.src} alt="" className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`} />
+              ))}
+            </div>
+            <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
+              {slides.map((sl, i) => (
+                <span key={sl.src} className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/40"}`} />
+              ))}
+            </div>
           </button>
         </section>
 
