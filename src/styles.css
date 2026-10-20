@@ -112,6 +112,12 @@
   background: radial-gradient(circle at 50% 35%, oklch(0.68 0.19 40 / 55%) 0%, oklch(0.45 0.12 40 / 30%) 45%, transparent 72%);
 }
 
+@utility welcome-glow {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at -10% 110%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
+}
+
 /* Light mode (html.light, toggled from the navbar) */
 html.light {
   --skill-popup: var(--card);
