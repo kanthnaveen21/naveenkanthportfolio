@@ -21,6 +21,7 @@ const projects: Project[] = [
       { name: "Customer analytics", image: customer },
     ],
     description: "A Power BI retail analytics project bringing together sales, products and customer insights through executive, product and customer reports. Built using synthetic Walmart-style data; not an official Walmart report.",
+    liveUrl: "https://app.powerbi.com/reportEmbed?reportId=a07d60ce-ed1a-4ae0-bdc9-76d4d57ad3b3&autoAuth=true&ctid=f4287ed5-ca42-4fff-9296-a6723aff20b3",
     downloads: [
       { label: "Power BI file", url: report.url, filename: "Walmart.pbix" },
       { label: "Full project · ZIP", url: bundle.url, filename: "Walmart_Retail_Analytics.zip" },
