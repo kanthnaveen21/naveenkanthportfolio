@@ -4,6 +4,7 @@ import welcome from "@/assets/projects/walmart-welcome.png.asset.json";
 import product from "@/assets/projects/walmart-product.png.asset.json";
 import executive from "@/assets/projects/walmart-executive.png.asset.json";
 import customer from "@/assets/projects/walmart-customer.png.asset.json";
+import dataModel from "@/assets/projects/walmart-data-model.png.asset.json";
 import report from "@/assets/projects/walmart.pbix.asset.json";
 import bundle from "@/assets/projects/walmart-project.zip.asset.json";
 import excelShot from "@/assets/projects/excel-dashboard.png.asset.json";
@@ -22,6 +23,7 @@ const projects: Project[] = [
       { name: "Product details", image: product },
       { name: "Executive overview", image: executive },
       { name: "Customer analytics", image: customer },
+      { name: "Data model", image: dataModel },
     ],
     description: "A Power BI retail analytics project bringing together sales, products and customer insights through executive, product and customer reports. Built using synthetic Walmart-style data; not an official Walmart report.",
     downloads: [
