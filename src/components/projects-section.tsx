@@ -8,6 +8,9 @@ import report from "@/assets/projects/walmart.pbix.asset.json";
 import bundle from "@/assets/projects/walmart-project.zip.asset.json";
 import excelShot from "@/assets/projects/excel-dashboard.png.asset.json";
 import excelBook from "@/assets/projects/excel-sales-dashboard.xlsx.asset.json";
+import workforceShot from "@/assets/projects/workforce-dashboard.png.asset.json";
+import workforcePbix from "@/assets/projects/workforce.pbix.asset.json";
+import workforceData from "@/assets/projects/workforce-attendance.xlsx.asset.json";
 
 const projects: Project[] = [
   {
@@ -34,6 +37,17 @@ const projects: Project[] = [
     description: "An interactive sales dashboard built in Excel for the 2026 season: KPI cards for total revenue, gross profit, average price and units sold, a monthly revenue and profit trend, revenue by product category, top five bestsellers and a revenue-by-country map. Slicers for date, customer type, region and sales channel let any figure be filtered live, all driven by pivot tables and formulas over 2,707 order rows across four European regions.",
     downloads: [
       { label: "Excel workbook", url: excelBook.url, filename: "Interactive_Excel_Sales_Dashboard.xlsx" },
+    ],
+  },
+  {
+    eyebrow: "Power BI · HR analytics",
+    title: "Workforce Attendance Management System",
+    tag: "03 / Portfolio project",
+    slides: [{ name: "Attendance dashboard", image: workforceShot }],
+    description: "A Power BI dashboard tracking workforce attendance from April to June 2022: KPI cards for headcount, attendance %, sick leave % and work-from-home %, a day-of-week breakdown, and sick-leave and work-from-home trends over time with trend lines. Date and employee slicers let any figure be filtered, built from monthly attendance sheets.",
+    downloads: [
+      { label: "Power BI file", url: workforcePbix.url, filename: "Workforce_Attendance_Management_System.pbix" },
+      { label: "Attendance data · Excel", url: workforceData.url, filename: "Attendance_Sheet_2022-2023.xlsx" },
     ],
   },
 ];
