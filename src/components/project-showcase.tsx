@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export type ProjectSlide = { name: string; image: { url: string } };
@@ -12,6 +12,7 @@ export type Project = {
   tag: string;
   slides: ProjectSlide[];
   description: string;
+  liveUrl?: string;
   downloads?: ProjectDownload[];
 };
 
@@ -86,9 +87,14 @@ export function ProjectShowcase({ project }: { project: Project }) {
         )}
       </div>
       <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground">{project.description}</p>
-      {project.downloads && (
+      {(project.downloads || project.liveUrl) && (
         <div className="mt-8 flex flex-wrap gap-3">
-          {project.downloads.map((file) => (
+          {project.liveUrl && (
+            <Button asChild>
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"><ExternalLink />View live report</a>
+            </Button>
+          )}
+          {project.downloads?.map((file) => (
             <Button key={file.label} asChild={file.url.startsWith("/")} variant={file.label === project.downloads?.[0]?.label ? undefined : "outline"}>
               {file.url.startsWith("/")
                 ? <a href={file.url} download={file.filename}><Download />{file.label}</a>
