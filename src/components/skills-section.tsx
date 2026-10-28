@@ -57,6 +57,24 @@ export function SkillsSection() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [popupState]);
 
+  // Auto-advance the skill row one card every 2.5s; pause while the visitor
+  // points at it, touches it, or has a popup open.
+  const row = useRef<HTMLDivElement | null>(null);
+  const paused = useRef(false);
+  const popupOpen = active !== null;
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      const el = row.current;
+      if (!el || paused.current || popupOpen) return;
+      const card = el.firstElementChild as HTMLElement | null;
+      const step = (card?.offsetWidth ?? 256) + 16;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: step, behavior: "smooth" });
+    }, 2500);
+    return () => window.clearInterval(id);
+  }, [popupOpen]);
+
   const selected = active ? skillDetails[active.id] : null;
   return (
     <section id="skills" aria-label="Skills" className="portfolio-section mx-auto max-w-6xl px-6 py-20">
@@ -64,7 +82,12 @@ export function SkillsSection() {
         <span className="inline-block size-1.5 bg-primary" /> What I work with
       </p>
       <h2 className="mt-4 mb-10 font-display text-6xl tracking-wide text-foreground">Skills</h2>
-      <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
+      <div ref={row}
+        onPointerEnter={() => { paused.current = true; }}
+        onPointerLeave={() => { paused.current = false; }}
+        onTouchStart={() => { paused.current = true; }}
+        onTouchEnd={() => { window.setTimeout(() => { paused.current = false; }, 3000); }}
+        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
         {(Object.keys(skillDetails) as SkillId[]).map(id => {
           const skill = skillDetails[id];
           const image = images[id];
