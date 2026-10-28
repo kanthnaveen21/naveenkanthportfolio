@@ -64,7 +64,7 @@ export function SkillsSection() {
         <span className="inline-block size-1.5 bg-primary" /> What I work with
       </p>
       <h2 className="mt-4 mb-10 font-display text-6xl tracking-wide text-foreground">Skills</h2>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
         {(Object.keys(skillDetails) as SkillId[]).map(id => {
           const skill = skillDetails[id];
           const image = images[id];
