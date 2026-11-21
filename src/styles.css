@@ -79,7 +79,7 @@
   --welcome-background: var(--navigation-background);
   --welcome-glow: oklch(0.19 0.018 40);
   --welcome-card: oklch(0.19 0.005 40);
-  --welcome-gradient: linear-gradient(110deg, var(--welcome-background) 0%, var(--welcome-background) 38%, var(--welcome-glow) 64%, var(--primary) 100%);
+  --welcome-gradient: linear-gradient(75deg, var(--welcome-background) 0%, var(--welcome-background) 30%, var(--welcome-glow) 54%, var(--primary) 100%);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
@@ -208,23 +208,36 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .welcome-canvas { animation: none; background-position: 50% 50%; }
 }
-.welcome-frame { width: 100%; max-width: 1120px; margin: 0 auto; overflow: hidden; min-height: 100%; display: flex; flex-direction: column; }
+.welcome-frame { width: 100%; margin: 0 auto; overflow: hidden; min-height: 100%; display: flex; flex-direction: column; }
 .photo-hero { position: relative; isolation: isolate; overflow: hidden; }
 .photo-hero > .hero-photo { position: absolute; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; object-position: 50% 36%; z-index: -2; }
 .photo-hero::before { content: ''; position: absolute; inset: 0; background: var(--photo-scrim); z-index: -1; }
 .welcome-hero { padding: 24px 0 32px; }
-.welcome-intro { margin-top: 68px; }
-.welcome-heading { font-size: 72px; line-height: 1.06; }
+.welcome-intro { margin-top: 40px; }
+.welcome-heading { font-size: 88px; line-height: 1.06; }
 .welcome-heading > span { display: block; }
 .welcome-portrait { display: inline-block; width: 48px; height: 58px; object-fit: cover; object-position: top; vertical-align: baseline; border-radius: 6px; background: var(--paper-card); }
 .welcome-role { color: var(--muted-foreground); }
 .welcome-availability { margin-top: 14px; }
 .welcome-entry { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
-.welcome-quick { max-width: 940px; padding-bottom: 40px; }
-.welcome-choice { height: 100%; min-height: 280px; justify-content: flex-start; align-items: stretch; white-space: normal; border-radius: 8px; padding: 20px; text-align: left; border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+.welcome-quick { width: 100%; padding-bottom: 28px; }
+.welcome-choice { --card: color-mix(in oklab, var(--welcome-card) 85%, transparent); height: 100%; min-height: 250px; justify-content: flex-start; align-items: stretch; white-space: normal; border-radius: 8px; padding: 20px; text-align: left; border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+.welcome-label { align-self: flex-start; border-radius: 999px; background: var(--welcome-background); padding: 5px 12px; font-size: 11px; }
+.welcome-choice { gap: 0; }
+.welcome-choice > .aspect-video { max-height: 180px; }
 .welcome-choice .timeline-dot { background: var(--primary); }
 .welcome-footer { margin-top: auto; padding: 22px 0; border-top: 1px solid var(--border); }
 .welcome-wordmark { font-family: var(--font-sans); font-size: 12px; line-height: 1.4; margin-top: 20px; text-align: right; color: var(--muted-foreground); }
+@media (min-width: 768px) and (max-height: 850px) {
+  .welcome-hero { padding-top: 20px; padding-bottom: 24px; }
+  .welcome-intro { margin-top: 32px; }
+  .welcome-heading { font-size: 72px; }
+  .welcome-entry { margin-top: 18px; }
+  .welcome-choice { min-height: 240px; padding: 16px; }
+  .welcome-choice > .aspect-video { aspect-ratio: auto; height: 140px; }
+  .welcome-quick { padding-bottom: 24px; }
+  .welcome-footer { padding: 16px 0; }
+}
 .portfolio-frame { max-width: 1440px; margin: 0 auto; }
 .portfolio-home { min-height: 560px; padding: 64px 48px; }
 .portfolio-home h1 { font-size: 88px; line-height: .94; }

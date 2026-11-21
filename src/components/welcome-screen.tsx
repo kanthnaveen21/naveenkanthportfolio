@@ -55,7 +55,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
       <div className="welcome-frame">
         <section className="welcome-hero">
           <header className="relative flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3"><span className="font-display text-xl">NK<span className="text-primary">.</span></span><span className="text-xs text-muted-foreground">Naveen Kanth Munagala</span></div>
+            <div className="flex items-center gap-3"><span className="font-display text-xl">NK<span className="text-primary">.</span></span><a href="mailto:kanthnaveen21@gmail.com" className="text-xs text-muted-foreground">kanthnaveen21@gmail.com</a></div>
             <Button variant="outline" size="sm" className="rounded-full border-border bg-transparent text-muted-foreground hover:bg-transparent hover:text-muted-foreground" onClick={() => enter("home")}>Skip intro <ArrowRight /></Button>
           </header>
           <div className="welcome-intro">
@@ -71,7 +71,7 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
         <div>
           <section aria-label="Quick look" className="welcome-quick grid gap-4 md:grid-cols-3">
             <Button variant="ghost" onClick={() => enter("experience")} className="welcome-choice group flex flex-col hover:bg-card hover:text-foreground">
-              <span className="flex items-center justify-between text-xs uppercase">My experience <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="welcome-label">My experience</span>
               <ol className="mt-5 space-y-4 border-l border-border pl-4">
                 {roles.map(([title, company]) => (
                   <li key={title} className="relative">
@@ -82,17 +82,17 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
               </ol>
             </Button>
             <Button variant="ghost" onClick={() => enter("skills")} className="welcome-choice group flex flex-col bg-card hover:bg-card hover:text-foreground">
-              <span className="flex items-center justify-between text-xs uppercase">What I work with <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="welcome-label">What I work with</span>
               <div className="mt-5 flex flex-wrap gap-2">{tools.map(t => <span key={t} className="rounded-full border border-border px-3 py-1.5 text-xs font-normal text-muted-foreground">{t}</span>)}</div>
             </Button>
             <Button variant="ghost" onClick={() => enter("projects")} className="welcome-choice group flex flex-col bg-card hover:bg-card hover:text-foreground">
-              <span className="flex items-center justify-between text-xs uppercase">Featured project <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="welcome-label">Featured project</span>
+              <p className="mt-3 text-sm font-semibold">{slides[slide]?.title}</p>
+              <p className="mt-1 text-xs font-normal text-muted-foreground">{slides[slide]?.kind}</p>
               <div className="relative mt-3 aspect-video w-full overflow-hidden rounded-md border border-border bg-background" aria-hidden="true">
                 {slides.map((sl, i) => <img key={sl.src} src={sl.src} alt="" className={`absolute inset-0 size-full object-contain transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`} />)}
               </div>
-              <p className="mt-4 text-sm font-semibold">{slides[slide]?.title}</p>
-              <p className="mt-1 text-xs font-normal text-muted-foreground">{slides[slide]?.kind}</p>
-              <div className="mt-4 flex gap-1.5" aria-hidden="true">{slides.map((sl, i) => <span key={sl.src} className={`h-1 rounded-full ${i === slide ? "w-5 bg-primary" : "w-2 bg-border"}`} />)}</div>
+              <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">{slides.map((sl, i) => <span key={sl.src} className={`h-1 rounded-full ${i === slide ? "w-5 bg-primary" : "w-2 bg-border"}`} />)}</div>
             </Button>
           </section>
         </div>
@@ -108,7 +108,6 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
             </div>
             <Button asChild variant="outline" className="h-9 self-start rounded-full border-border bg-transparent px-4 text-xs text-muted-foreground hover:bg-card hover:text-foreground"><a href={resume.url} download="Naveen_Kanth_Resume.pdf"><Download />Download résumé</a></Button>
           </div>
-          <p aria-hidden="true" className="welcome-wordmark">Naveen Kanth Munagala</p>
         </footer>
       </div>
     </div>

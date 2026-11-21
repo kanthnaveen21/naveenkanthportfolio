@@ -20,3 +20,4 @@
 - [x] Add arrow buttons beside "My résumé" to flip between both résumé pages.
 
 - [x] Match the compact dark welcome reference and verify entry on desktop and mobile.
+- [x] Apply the approved full-page gradient sample and verify welcome fit and buttons.
