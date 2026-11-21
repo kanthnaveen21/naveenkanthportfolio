@@ -210,7 +210,7 @@ html { scroll-behavior: smooth; }
 .welcome-choice .timeline-dot { background: var(--foreground); }
 .welcome-footer { padding: 40px 48px 0; }
 .welcome-wordmark { font-size: 160px; line-height: 1; margin-top: 36px; text-align: center; color: var(--primary); }
-.portfolio-frame { max-width: 1440px; margin: 0 auto; border-inline: 12px solid var(--canvas); }
+.portfolio-frame { max-width: 1440px; margin: 0 auto; }
 .portfolio-home { min-height: 560px; padding: 64px 48px; }
 .portfolio-home h1 { font-size: 88px; line-height: .94; }
 .section-heading { display: flex; flex-direction: column; gap: 24px; padding-top: 64px; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
@@ -232,7 +232,6 @@ html { scroll-behavior: smooth; }
   .welcome-choice { min-height: 260px; }
   .welcome-footer { padding: 32px 24px 0; }
   .welcome-wordmark { font-size: 72px; }
-  .portfolio-frame { border-inline-width: 6px; }
   .portfolio-home { min-height: 560px; padding: 56px 24px; }
   .portfolio-home h1 { font-size: 64px; }
   .section-heading { gap: 16px; padding-top: 48px; }
