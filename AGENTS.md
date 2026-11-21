@@ -15,3 +15,4 @@
 - Keep editable skill details in a browser-safe data object and render static cards through one auto-scrolling SkillsSection, so skill content has one presentation implementation without popup interactions.
 - Show the WelcomeScreen as a full-screen overlay on the index route that stays until the visitor clicks one of its buttons, so the portfolio stays one anchor page behind it.
 - Use shared editorial surface tokens for contrasting portfolio bands and photo-backed introductions; keep the reference-inspired styling separate from content and interaction logic.
+- Use a separate transparent portrait asset for the welcome gradient, leaving the original portfolio photo unchanged so welcome-only styling stays isolated.

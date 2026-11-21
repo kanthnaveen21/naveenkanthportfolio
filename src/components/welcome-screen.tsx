@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Download, Linkedin, Mail, Phone } from "lucide-react";
 import resume from "@/assets/resume.pdf.asset.json";
 import { Button } from "@/components/ui/button";
-import photo from "@/assets/naveen.jpg.asset.json";
+import photo from "@/assets/naveen-welcome-cutout.png.asset.json";
 import walmart from "@/assets/projects/walmart-welcome.png.asset.json";
 import walmartExec from "@/assets/projects/walmart-executive.png.asset.json";
 import walmartProduct from "@/assets/projects/walmart-product.png.asset.json";

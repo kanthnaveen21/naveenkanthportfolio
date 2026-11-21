@@ -1,4 +1,6 @@
 # Tasks
+- [x] Apply the approved edge-to-edge black/orange welcome style and reduce its footer name.
+- [x] Verify welcome layout and entry on desktop and mobile.
 - [x] Remove welcome glass styling, make the outer background transparent, and use a light Experience background.
 - [x] Remove the theme switch and fix navigation to black.
 - [x] Remove all skill popups while keeping automatic horizontal scrolling.

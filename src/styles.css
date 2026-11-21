@@ -76,7 +76,8 @@
   --ring: var(--primary);
   --canvas: oklch(0.6001 0.18918 39.782);
   --navigation-background: oklch(0 0 0);
-  --welcome-background: oklch(0.79565 0.03829 72.513);
+  --welcome-background: var(--navigation-background);
+  --welcome-gradient: linear-gradient(105deg, var(--navigation-background) 4%, var(--navigation-background) 22%, var(--primary) 100%);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
@@ -196,12 +197,14 @@ html { scroll-behavior: smooth; }
   color: var(--foreground);
   background: var(--background);
 }
-.welcome-canvas { background: var(--welcome-background); padding: 20px; }
-.welcome-frame { max-width: 1400px; margin: auto; overflow: hidden; border-radius: 8px; }
+.welcome-canvas { background: var(--welcome-background); padding: 0; }
+.welcome-frame { width: 100%; overflow: hidden; }
 .photo-hero { position: relative; isolation: isolate; overflow: hidden; }
 .photo-hero > .hero-photo { position: absolute; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; object-position: 50% 36%; z-index: -2; }
 .photo-hero::before { content: ''; position: absolute; inset: 0; background: var(--photo-scrim); z-index: -1; }
-.welcome-hero { min-height: 570px; padding: 28px 48px 40px; }
+.welcome-hero { min-height: 570px; padding: 28px 48px 40px; background: var(--welcome-gradient); }
+.welcome-hero::before { background: none; }
+.welcome-hero > .hero-photo { object-fit: cover; object-position: 50% 36%; }
 .welcome-heading { font-size: 88px; line-height: .94; max-width: 580px; }
 .welcome-summary { padding: 64px 24px; text-align: center; }
 .welcome-summary p { max-width: 620px; margin: auto; font-size: 40px; line-height: 1.05; text-transform: uppercase; }
@@ -209,7 +212,7 @@ html { scroll-behavior: smooth; }
 .welcome-choice { height: 100%; min-height: 310px; justify-content: flex-start; align-items: stretch; white-space: normal; border-radius: 8px; padding: 24px; text-align: left; border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
 .welcome-choice .timeline-dot { background: var(--foreground); }
 .welcome-footer { padding: 40px 48px 0; }
-.welcome-wordmark { font-size: 160px; line-height: 1; margin-top: 36px; text-align: center; color: var(--primary); }
+.welcome-wordmark { font-size: 136px; line-height: 1; margin-top: 36px; text-align: center; color: var(--primary); }
 .portfolio-frame { max-width: 1440px; margin: 0 auto; }
 .portfolio-home { min-height: 560px; padding: 64px 48px; }
 .portfolio-home h1 { font-size: 88px; line-height: .94; }
@@ -221,7 +224,7 @@ html { scroll-behavior: smooth; }
 #about .about-detail { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; padding: 24px 0; }
 #contact form { max-width: none; }
 @media (max-width: 767px) {
-  .welcome-canvas { padding: 10px; }
+  .welcome-canvas { padding: 0; }
   .welcome-hero { min-height: 570px; padding: 24px; }
   .welcome-heading { font-size: 64px; max-width: 350px; }
   .photo-hero > .hero-photo { width: 100%; opacity: .7; object-position: 58% 40%; }
@@ -231,7 +234,10 @@ html { scroll-behavior: smooth; }
   .welcome-quick { padding: 0 24px 36px; }
   .welcome-choice { min-height: 260px; }
   .welcome-footer { padding: 32px 24px 0; }
-  .welcome-wordmark { font-size: 72px; }
+  .welcome-hero > .hero-photo { top: auto; bottom: 0; width: 60%; height: 45%; opacity: 1; object-fit: contain; object-position: bottom right; }
+  .welcome-hero::before { background: var(--photo-scrim); }
+  .welcome-hero header, .welcome-hero > div { position: relative; z-index: 1; }
+  .welcome-wordmark { font-size: 60px; }
   .portfolio-home { min-height: 560px; padding: 56px 24px; }
   .portfolio-home h1 { font-size: 64px; }
   .section-heading { gap: 16px; padding-top: 48px; }
@@ -240,4 +246,8 @@ html { scroll-behavior: smooth; }
 
 @media (prefers-reduced-motion: reduce) {
   .skill-dialog, .skill-dialog + *, [data-slot="skill-overlay"] { animation: none !important; transition: none !important; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .welcome-wordmark { font-size: 112px; }
 }
