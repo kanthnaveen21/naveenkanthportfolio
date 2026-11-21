@@ -6,7 +6,7 @@ export const skillDetails = {
   powerquery: { title: "Power Query", level: "Proficient", description: "Data extraction, cleaning, and transformation", bullets: ["Extracting data from SQL Server, Excel, and flat files", "Data cleaning and transformation in Power Query Editor"] },
   service: { title: "Power BI Service", level: "Proficient", description: "Publishing, sharing, and scheduled refresh", bullets: ["Publishing reports and dashboards", "Power BI Gateway and scheduled refresh", "Workspace sharing and RLS for organization-wide access"] },
   ssis: { title: "SSIS", level: "Working knowledge", description: "ETL packages, deployment, and scheduling", bullets: ["ETL package design and development", "Data Flow Task, Execute SQL Task, Lookup, Slowly Changing Dimension, Derived Column", "Foreach Loop and Sequence containers", "Package deployment and scheduling"] },
-  excel: { title: "Excel", level: "Advanced", description: "Pivot tables, formulas, and operational reports", bullets: ["Pivot Tables, VLOOKUP, XLOOKUP, SUMIFS, COUNTIFS", "KPI and operational reports", "Google Sheets reporting"] },
+  excel: { title: "Advanced Excel and Google Sheets", level: "Advanced", description: "Pivot tables, formulas, and operational reports", bullets: ["Pivot Tables, VLOOKUP, XLOOKUP, SUMIFS, COUNTIFS", "KPI and operational reports", "Google Sheets reporting"] },
   python: { title: "Python", level: "Working knowledge", description: "Data preparation and analysis with Pandas", bullets: ["Pandas for data cleaning, transformation, and analysis"] },
 } as const;
 
