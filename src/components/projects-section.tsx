@@ -58,7 +58,7 @@ const projects: Project[] = [
 
 export function ProjectsSection() {
   return (
-    <section id="projects" aria-label="Projects" className="portfolio-section border-t border-border">
+    <section id="projects" aria-label="Projects" className="portfolio-section paper-surface border-t border-border">
       <PageTitle eyebrow="From data to insight" title="Projects" />
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">

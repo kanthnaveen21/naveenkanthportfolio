@@ -15,7 +15,7 @@ export function ContactSection() {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Hello from ${f.name}`)}&body=${encodeURIComponent(f.message)}`;
   };
   return (
-    <section id="contact" aria-label="Contact" className="portfolio-section border-t border-border">
+    <section id="contact" aria-label="Contact" className="portfolio-section photo-surface border-t border-border">
       <PageTitle eyebrow="Contact" title={<>Let's <span className="text-primary">talk</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
         <a href={`mailto:${EMAIL}`} className="ink-link break-all font-display text-4xl tracking-wide text-foreground hover:text-primary sm:text-5xl">{EMAIL}</a>
@@ -27,7 +27,7 @@ export function ContactSection() {
         <form onSubmit={submit} className="mt-16 max-w-2xl space-y-8 border-t border-border pt-10">
           <input aria-label="Your name" required maxLength={100} placeholder="Your name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
           <textarea aria-label="Your message" required maxLength={2000} rows={5} placeholder="Your message" className={field} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
-          <Button type="submit" className="h-auto px-8 py-3 uppercase">Send message</Button>
+          <Button type="submit" className="h-auto rounded-full px-8 py-3 uppercase">Send message</Button>
         </form>
       </div>
     </section>

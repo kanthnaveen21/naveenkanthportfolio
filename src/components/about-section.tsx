@@ -2,7 +2,7 @@ import { PageTitle } from "@/components/site-shell";
 
 export function AboutSection() {
   return (
-    <section id="about" aria-label="About" className="portfolio-section border-t border-border">
+    <section id="about" aria-label="About" className="portfolio-section paper-surface border-t border-border">
       <PageTitle eyebrow="About" title={<>Hello, I'm <span className="text-primary">Naveen Kanth</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
         <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -15,7 +15,7 @@ export function AboutSection() {
               ["🔍", "Seeking", ["Opportunities to build larger Power BI and SSRS solutions and take on more ownership of reporting and ETL.", "A role in a team that values data accuracy and clear business impact."]],
               ["💡", "Belief", ["Good reporting is more than visuals. It's about understanding the business question behind the data.", "Accurate numbers, clear communication with stakeholders, and automation that saves manual effort are what make a report useful."]],
             ].map(([icon, title, lines]) => (
-              <div key={title as string} className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary">
+              <div key={title as string} className="about-detail transition-colors hover:border-primary">
                 <h3 className="flex items-center gap-2 font-display text-2xl tracking-wide text-foreground">
                   <span aria-hidden="true">{icon as string}</span>{title as string}
                 </h3>

@@ -49,118 +49,77 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
     window.setTimeout(() => onEnter(section), reduce ? 0 : 600);
   };
 
-  const card = "group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-  const chip = "self-start rounded-full bg-background px-3 py-1 text-xs font-medium text-foreground shadow-sm";
-
   return (
-    <div
-      role="region"
-      aria-label="Welcome"
-      className={`fixed inset-0 z-50 overflow-y-auto bg-background transition-all duration-600 ease-[cubic-bezier(.22,.8,.3,1)] motion-reduce:transition-none ${leaving ? "-translate-y-full opacity-0" : ""}`}
-    >
-      <div className="welcome-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto max-w-5xl px-6 py-8 sm:py-12">
-        <header className="anim-slide-b flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="font-display text-3xl tracking-wide text-foreground">NK<span className="text-primary">.</span></span>
-            <a href="mailto:kanthnaveen21@gmail.com" className="ink-link hidden text-sm text-muted-foreground hover:text-primary sm:inline">kanthnaveen21@gmail.com</a>
+    <div role="region" aria-label="Welcome"
+      className={`welcome-canvas fixed inset-0 z-50 overflow-y-auto transition-all duration-600 motion-reduce:transition-none ${leaving ? "-translate-y-full opacity-0" : ""}`}>
+      <div className="welcome-frame">
+        <section className="welcome-hero photo-hero photo-surface">
+          <img src={photo.url} alt="Naveen Kanth Munagala" className="hero-photo" />
+          <header className="relative flex items-center justify-between gap-4">
+            <span className="font-display text-3xl">NAVEEN<span className="text-primary">.</span></span>
+            <nav aria-label="Welcome navigation" className="hidden gap-3 lg:flex">
+              {["about", "experience", "projects", "contact"].map(section => (
+                <Button key={section} variant="ghost" className="text-foreground capitalize hover:bg-foreground/10 hover:text-foreground" onClick={() => enter(section)}>{section}</Button>
+              ))}
+            </nav>
+            <Button variant="outline" className="rounded-full border-foreground/30 bg-transparent text-foreground hover:bg-foreground/10 hover:text-foreground" onClick={() => enter("home")}>Skip intro <ArrowRight /></Button>
+          </header>
+          <div className="mt-16 sm:mt-20">
+            <p className="mb-5 text-xs uppercase text-primary">SSRS / Power BI / SQL Server</p>
+            <h1 className="welcome-heading anim-slide-l font-display uppercase">Hi, I'm<br />Naveen Kanth!</h1>
+            <p className="mt-5 text-xl text-foreground">I'm a BI Developer.</p>
+            <Button onClick={() => enter("home")} className="mt-8 h-12 rounded-full px-7 font-semibold">Enter portfolio <ArrowRight /></Button>
           </div>
-          <Button variant="outline" className="rounded-full" onClick={() => enter("home")}>
-            Skip intro
-          </Button>
-        </header>
+          <span className="absolute bottom-8 right-8 inline-flex items-center gap-2 rounded-full border border-foreground/30 bg-background/80 px-4 py-2 text-xs text-foreground">
+            <span className="size-2 rounded-full bg-primary" /> Open to work
+          </span>
+        </section>
 
-        <section className="mt-14 sm:mt-20">
-          <h1 className="font-display text-5xl leading-[1.05] tracking-wide text-foreground sm:text-7xl lg:text-8xl">
-            <span className="anim-slide-l block">
-              Hi, I'm{" "}
-              <img src={photo.url} alt="" className="mx-1 inline-block size-14 -translate-y-1 rounded-2xl border-2 border-card object-cover align-middle shadow-lg sm:size-20" />{" "}
-              Naveen Kanth!
-            </span>
-            <span className="anim-slide-r block" style={{ animationDelay: "0.1s" }}>
-              <span className="text-muted-foreground/50">I'm a </span><span className="text-primary">BI Developer.</span>
-            </span>
-            <span className="anim-slide-l flex flex-wrap items-center gap-x-6 gap-y-3" style={{ animationDelay: "0.2s" }}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-sans text-sm font-medium tracking-normal text-foreground">
-                <span className="relative flex size-2.5">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
-                  <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
-                </span>
-                Open to work
-              </span>
-            </span>
-          </h1>
-
-          <div className="anim-slide-b mt-10 flex flex-col gap-6 sm:flex-row sm:items-center" style={{ animationDelay: "0.3s" }}>
-            <Button onClick={() => enter("home")} className="h-auto self-start rounded-full px-8 py-4 text-base font-semibold">
-              Enter portfolio <ArrowRight className="size-5" aria-hidden="true" />
+        <div className="paper-surface">
+          <section className="welcome-summary">
+            <p className="font-display">Feel free to explore my portfolio and reach out — <span className="text-primary">I'd love to connect!</span></p>
+          </section>
+          <section aria-label="Quick look" className="welcome-quick grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Button variant="ghost" onClick={() => enter("experience")} className="welcome-choice group flex flex-col hover:bg-card hover:text-foreground">
+              <span className="flex items-center justify-between text-xs uppercase">My experience <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <ol className="mt-7 space-y-5 border-l border-foreground/20 pl-4">
+                {roles.map(([title, company]) => (
+                  <li key={title} className="relative">
+                    <span className="timeline-dot absolute -left-[20px] top-1.5 size-2 rounded-full" aria-hidden="true" />
+                    <p className="text-base font-semibold">{title}</p><p className="mt-1 text-sm font-normal">{company}</p>
+                  </li>
+                ))}
+              </ol>
             </Button>
-            <p className="max-w-md text-lg leading-snug text-muted-foreground">
-              Feel free to explore my portfolio and reach out — I'd love to connect!
-            </p>
+            <Button variant="ghost" onClick={() => enter("skills")} className="welcome-choice group flex flex-col bg-card hover:bg-card hover:text-foreground">
+              <span className="flex items-center justify-between text-xs uppercase">What I work with <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <p className="mt-7 font-display text-4xl leading-none">From raw data.<br /><span className="text-primary">To clear insight.</span></p>
+              <div className="mt-6 flex flex-wrap gap-2">{tools.map(t => <span key={t} className="rounded-full border border-border px-3 py-1.5 text-xs font-normal text-muted-foreground">{t}</span>)}</div>
+            </Button>
+            <Button variant="ghost" onClick={() => enter("projects")} className="welcome-choice group flex flex-col bg-card hover:bg-card hover:text-foreground sm:col-span-2 lg:col-span-1">
+              <span className="flex items-center justify-between text-xs uppercase">Featured project <ArrowRight className="transition-transform group-hover:translate-x-1" /></span>
+              <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-md border border-border bg-background" aria-hidden="true">
+                {slides.map((sl, i) => <img key={sl.src} src={sl.src} alt="" className={`absolute inset-0 size-full object-contain transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`} />)}
+              </div>
+              <p className="mt-4 text-base font-semibold">{slides[slide]?.title}</p>
+              <p className="mt-1 text-xs font-normal text-muted-foreground">{slides[slide]?.kind}</p>
+              <div className="mt-4 flex gap-1.5" aria-hidden="true">{slides.map((sl, i) => <span key={sl.src} className={`h-1 rounded-full ${i === slide ? "w-5 bg-primary" : "w-2 bg-border"}`} />)}</div>
+            </Button>
+          </section>
+        </div>
+
+        <footer className="welcome-footer photo-surface">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+            <div><p className="font-display text-3xl">Let's connect.</p>
+              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+                <li><a href="mailto:kanthnaveen21@gmail.com" className="flex items-center gap-2 hover:text-primary"><Mail className="size-4 text-primary" />kanthnaveen21@gmail.com</a></li>
+                <li><a href="tel:+918331865517" className="flex items-center gap-2 hover:text-primary"><Phone className="size-4 text-primary" />+91 83318 65517</a></li>
+                <li><a href="https://www.linkedin.com/in/naveen-m-307b6b1b7/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-primary"><Linkedin className="size-4 text-primary" />LinkedIn</a></li>
+              </ul>
+            </div>
+            <Button asChild className="h-11 self-start rounded-full px-6"><a href={resume.url} download="Naveen_Kanth_Resume.pdf"><Download />Download résumé</a></Button>
           </div>
-        </section>
-
-        <section aria-label="Quick look" className="anim-slide-b mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" style={{ animationDelay: "0.45s" }}>
-          <button type="button" onClick={() => enter("experience")} className={card}>
-            <span className={chip}>My experience</span>
-            <ol className="mt-5 space-y-4 border-l border-border pl-5">
-              {roles.map(([title, company]) => (
-                <li key={title} className="relative">
-                  <span className="absolute -left-[25px] top-1.5 size-2.5 rounded-full bg-primary" aria-hidden="true" />
-                  <p className="font-medium text-foreground">{title}</p>
-                  <p className="text-sm text-muted-foreground">{company}</p>
-                </li>
-              ))}
-            </ol>
-          </button>
-
-          <button type="button" onClick={() => enter("skills")} className={card}>
-            <span className={chip}>What I work with</span>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {tools.map((t) => (
-                <span key={t} className="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors group-hover:border-primary/50 group-hover:text-foreground">{t}</span>
-              ))}
-            </div>
-          </button>
-
-          <button type="button" onClick={() => enter("projects")} className={`${card} sm:col-span-2 lg:col-span-1`}>
-            <span className={chip}>Featured project</span>
-            <p className="mt-4 font-medium text-foreground">{slides[slide]?.title}</p>
-            <p className="text-sm text-muted-foreground">{slides[slide]?.kind}</p>
-            <div className="relative mx-auto mt-4 h-36 w-full max-w-[280px] overflow-hidden rounded-xl border border-border bg-background" aria-hidden="true">
-              {slides.map((sl, i) => (
-                <img key={sl.src} src={sl.src} alt="" className={`absolute inset-0 size-full object-contain transition-opacity duration-700 ${i === slide ? "opacity-100" : "opacity-0"}`} />
-              ))}
-            </div>
-            <div className="mt-3 flex justify-center gap-1.5" aria-hidden="true">
-              {slides.map((sl, i) => (
-                <span key={sl.src} className={`h-1.5 rounded-full transition-all ${i === slide ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/40"}`} />
-              ))}
-            </div>
-          </button>
-        </section>
-
-        <footer className="mt-10 flex flex-col gap-5 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2">
-              <Mail className="size-4 text-primary" aria-hidden="true" />
-              <a href="mailto:kanthnaveen21@gmail.com" className="ink-link hover:text-primary">kanthnaveen21@gmail.com</a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Phone className="size-4 text-primary" aria-hidden="true" />
-              <a href="tel:+918331865517" className="ink-link hover:text-primary">+91 83318 65517</a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Linkedin className="size-4 text-primary" aria-hidden="true" />
-              <a href="https://www.linkedin.com/in/naveen-m-307b6b1b7/" target="_blank" rel="noopener noreferrer" className="ink-link hover:text-primary">LinkedIn</a>
-            </li>
-          </ul>
-          <Button asChild variant="outline" className="self-start rounded-full">
-            <a href={resume.url} download="Naveen_Kanth_Resume.pdf">
-              <Download className="size-4" aria-hidden="true" /> Download résumé
-            </a>
-          </Button>
+          <p aria-hidden="true" className="welcome-wordmark font-display">NAVEEN KANTH.</p>
         </footer>
       </div>
     </div>

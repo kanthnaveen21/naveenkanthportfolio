@@ -76,7 +76,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
           )}
         </div>
         {!single && (
-          <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-4">
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-4">
             {slides.map((slide, index) => (
               <Button key={slide.name} variant="ghost" aria-label={`Show ${slide.name}`} aria-pressed={index === selected} onClick={() => carousel?.scrollTo(index)} className={`h-auto min-w-0 flex-col gap-2 overflow-hidden rounded-md border p-1 hover:bg-muted sm:p-2 ${index === selected ? "border-primary bg-muted" : "border-border"}`}>
                 <img src={slide.image.url} alt="" className="aspect-video w-full object-contain" loading="lazy" />

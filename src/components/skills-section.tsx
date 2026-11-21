@@ -77,17 +77,17 @@ export function SkillsSection() {
 
   const selected = active ? skillDetails[active.id] : null;
   return (
-    <section id="skills" aria-label="Skills" className="portfolio-section mx-auto max-w-6xl px-6 py-20">
-      <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
+    <section id="skills" aria-label="Skills" className="portfolio-section paper-surface px-6 py-20">
+      <p className="mx-auto flex max-w-6xl items-center gap-2 text-xs font-medium uppercase text-primary">
         <span className="inline-block size-1.5 bg-primary" /> What I work with
       </p>
-      <h2 className="mt-4 mb-10 font-display text-6xl tracking-wide text-foreground">Skills</h2>
+      <h2 className="mx-auto mt-4 mb-10 max-w-6xl font-display text-6xl text-foreground">Skills</h2>
       <div ref={row}
         onPointerEnter={() => { paused.current = true; }}
         onPointerLeave={() => { paused.current = false; }}
         onTouchStart={() => { paused.current = true; }}
         onTouchEnd={() => { window.setTimeout(() => { paused.current = false; }, 3000); }}
-        className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
+        className="mx-auto max-w-6xl flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
         {(Object.keys(skillDetails) as SkillId[]).map(id => {
           const skill = skillDetails[id];
           const image = images[id];

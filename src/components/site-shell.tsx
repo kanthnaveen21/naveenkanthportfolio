@@ -59,7 +59,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   ));
 
   return (
-    <div className="min-h-screen">
+    <div className="portfolio-frame min-h-screen">
       <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Button asChild variant="link" className="h-auto shrink-0 p-0 font-display text-3xl text-foreground hover:no-underline">
@@ -95,7 +95,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-card px-2 py-1 text-xs uppercase tracking-widest text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100">LinkedIn</span>
         </a>
       </nav>
-      <footer className="border-t border-border">
+      <footer className="photo-surface border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-xs uppercase tracking-widest text-muted-foreground">
           <span>© 2026 Naveen Kanth Munagala</span>
           <div className="flex flex-wrap gap-6">
@@ -114,11 +114,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
 export function PageTitle({ eyebrow, title }: { eyebrow: string; title: ReactNode }) {
   return (
-    <header className="mx-auto mb-12 max-w-6xl border-b border-border px-6 pb-8 pt-16">
+    <header className="section-heading mx-auto mb-12 max-w-6xl px-6 pb-6">
       <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
         <span className="inline-block size-1.5 bg-primary" />{eyebrow}
       </p>
-      <h1 className="mt-4 font-display text-6xl leading-[0.95] tracking-wide text-foreground lg:text-8xl">{title}</h1>
+      <h1 className="font-display leading-[0.95] uppercase text-foreground">{title}</h1>
     </header>
   );
 }

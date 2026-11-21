@@ -1,4 +1,6 @@
 # Tasks
+- [x] Redesign the welcome screen and portfolio using the supplied green, black and white reference, preserving content and interactions.
+- [x] Verify the welcome entry, skill popups, project carousel, résumé download and mobile layout.
 - [x] Restyle both résumé preview pages to match the portfolio and verify arrows, themes and original PDF download.
 - [x] Add supplied skill details and accessible hover/click/tap popups.
 - [x] Verify popup interactions and desktop/mobile presentation.

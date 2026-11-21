@@ -31,36 +31,15 @@ function Index() {
     <>
     {showWelcome && <WelcomeScreen onEnter={enterPortfolio} />}
     <SiteShell>
-      <section id="home" aria-label="Home" className="portfolio-section relative overflow-hidden border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-0 pt-16 lg:grid-cols-2 lg:pt-24">
-          <div className="anim-slide-l pb-16">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-primary">
-              <span className="inline-block size-1.5 bg-primary" /> BI Developer · SSRS & Power BI
-            </p>
-            <h1 className="mt-6 font-display text-7xl leading-[0.9] tracking-wide text-foreground lg:text-8xl">
-              Data that<br />
-              <span className="text-muted-foreground/60">turns visitors</span><br />
-              <span className="text-muted-foreground/60">into </span>decisions
-            </h1>
-            <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-              I build Power BI dashboards and SSRS reports teams rely on daily. Scroll on to see the work behind them.
-            </p>
-            <Button asChild className="mt-10 h-auto px-8 py-4 text-sm font-semibold uppercase">
-              <a href="#contact">Hire me now</a>
-            </Button>
-          </div>
-          <div className="anim-slide-r relative flex justify-center lg:justify-end" style={{ animationDelay: "0.15s" }}>
-            <div className="hero-glow absolute inset-0 -z-0" aria-hidden />
-            <img
-              src={photo.url}
-              alt="Portrait of Naveen Kanth"
-              className="relative w-full max-w-md rounded-t-full object-cover"
-            />
-          </div>
+      <section id="home" aria-label="Home" className="portfolio-section portfolio-home photo-hero photo-surface">
+        <img src={photo.url} alt="Portrait of Naveen Kanth" className="hero-photo" />
+        <div className="anim-slide-l relative max-w-xl">
+          <p className="text-xs font-medium uppercase text-primary">BI Developer · SSRS & Power BI</p>
+          <h1 className="mt-6 font-display uppercase">Data that<br />turns visitors<br />into decisions</h1>
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground">I build Power BI dashboards and SSRS reports teams rely on daily. Scroll on to see the work behind them.</p>
+          <Button asChild className="mt-8 h-12 rounded-full px-7 font-semibold"><a href="#contact">Hire me now</a></Button>
         </div>
-        <p className="anim-slide-b pointer-events-none select-none whitespace-nowrap px-6 text-center font-display text-6xl sm:text-8xl leading-[0.8] tracking-wide text-foreground/95 lg:text-[11rem]" style={{ animationDelay: "0.3s" }}>
-          NAVEEN <span className="text-primary">KANTH</span>
-        </p>
+        <p className="absolute bottom-6 right-8 font-display text-2xl text-foreground">NAVEEN KANTH.</p>
       </section>
 
       <SkillsSection />
