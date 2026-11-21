@@ -15,7 +15,7 @@ export function ContactSection() {
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Hello from ${f.name}`)}&body=${encodeURIComponent(f.message)}`;
   };
   return (
-    <section id="contact" aria-label="Contact" className="portfolio-section photo-surface border-t border-border">
+    <section id="contact" aria-label="Contact" className="portfolio-section paper-surface border-t border-border">
       <PageTitle eyebrow="Contact" title={<>Let's <span className="text-primary">talk</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
         <a href={`mailto:${EMAIL}`} className="ink-link break-all font-display text-4xl tracking-wide text-foreground hover:text-primary sm:text-5xl">{EMAIL}</a>
