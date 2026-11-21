@@ -79,7 +79,7 @@
   --welcome-background: var(--navigation-background);
   --welcome-glow: oklch(0.19 0.018 40);
   --welcome-card: oklch(0.19 0.005 40);
-  --welcome-gradient: linear-gradient(160deg, var(--welcome-glow) 0%, var(--welcome-background) 44%);
+  --welcome-gradient: linear-gradient(110deg, var(--welcome-background) 0%, var(--welcome-background) 38%, var(--welcome-glow) 64%, var(--primary) 100%);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
@@ -200,6 +200,14 @@ html { scroll-behavior: smooth; }
   background: var(--background);
 }
 .welcome-canvas { --background: var(--welcome-background); --foreground: var(--inverse-foreground); --card: var(--welcome-card); --muted-foreground: oklch(0.63 0.005 40); --border: oklch(0.98 0 0 / 10%); --primary-foreground: var(--inverse-foreground); background: var(--welcome-gradient); color: var(--foreground); padding: 0 40px; }
+.welcome-canvas { background-size: 115% 100%; background-position: 50% 50%; animation: welcomeGradientDrift 24s ease-in-out infinite alternate; }
+@keyframes welcomeGradientDrift {
+  from { background-position: 40% 50%; }
+  to { background-position: 60% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-canvas { animation: none; background-position: 50% 50%; }
+}
 .welcome-frame { width: 100%; max-width: 1120px; margin: 0 auto; overflow: hidden; min-height: 100%; display: flex; flex-direction: column; }
 .photo-hero { position: relative; isolation: isolate; overflow: hidden; }
 .photo-hero > .hero-photo { position: absolute; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; object-position: 50% 36%; z-index: -2; }
