@@ -18,3 +18,5 @@
 - [x] Verify navigation, downloads and page layout.
 - [x] Add the four supplied screenshots in a carousel with the welcome page first.
 - [x] Add arrow buttons beside "My résumé" to flip between both résumé pages.
+
+- [x] Match the compact dark welcome reference and verify entry on desktop and mobile.
