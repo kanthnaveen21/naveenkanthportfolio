@@ -52,7 +52,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   const links = portfolioSections.map(section => (
     <Button asChild key={section.id} variant="ghost"
-      className={`h-auto justify-start rounded-none px-2 py-3 text-xs font-medium uppercase hover:bg-muted ${active === section.id ? "text-primary" : "text-muted-foreground"}`}>
+      className={`h-auto justify-start rounded-none px-2 py-3 text-xs font-medium uppercase hover:bg-transparent ${active === section.id ? "text-primary hover:text-primary" : "text-muted-foreground hover:text-muted-foreground"}`}>
       <a href={`#${section.id}`} aria-current={active === section.id ? "location" : undefined}
         onClick={() => setMenuOpen(false)}>{section.label}</a>
     </Button>
@@ -67,7 +67,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Button>
           <div className="flex items-center gap-2">
             <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex">{links}</nav>
-            <Button variant="outline" size="icon" className="lg:hidden" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            <Button variant="outline" size="icon" className="hover:bg-background hover:text-foreground lg:hidden" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
               {menuOpen ? <X /> : <Menu />}
             </Button>

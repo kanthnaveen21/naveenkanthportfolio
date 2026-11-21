@@ -59,10 +59,10 @@ export function WelcomeScreen({ onEnter }: { onEnter: (section: string) => void 
             <span className="font-display text-3xl">NAVEEN<span className="text-primary">.</span></span>
             <nav aria-label="Welcome navigation" className="hidden gap-3 lg:flex">
               {["about", "experience", "projects", "contact"].map(section => (
-                <Button key={section} variant="ghost" className="text-foreground capitalize hover:bg-foreground/10 hover:text-foreground" onClick={() => enter(section)}>{section}</Button>
+                <Button key={section} variant="ghost" className="text-foreground capitalize hover:bg-transparent hover:text-foreground" onClick={() => enter(section)}>{section}</Button>
               ))}
             </nav>
-            <Button variant="outline" className="rounded-full border-foreground/30 bg-transparent text-foreground hover:bg-foreground/10 hover:text-foreground" onClick={() => enter("home")}>Skip intro <ArrowRight /></Button>
+            <Button variant="outline" className="rounded-full border-foreground/30 bg-transparent text-foreground hover:bg-transparent hover:text-foreground" onClick={() => enter("home")}>Skip intro <ArrowRight /></Button>
           </header>
           <div className="mt-16 sm:mt-20">
             <p className="mb-5 text-xs uppercase text-primary">SSRS / Power BI / SQL Server</p>
