@@ -61,7 +61,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.7 0.15 255);
+  --primary: oklch(0.6001 0.18918 39.782);
   --primary-foreground: var(--paper-ink);
   --secondary: oklch(0.24 0.004 150);
   --secondary-foreground: var(--foreground);
@@ -74,13 +74,13 @@
   --border: oklch(0.98 0.002 150 / 16%);
   --input: oklch(0.98 0.002 150 / 28%);
   --ring: var(--primary);
-  --canvas: oklch(0.48 0.18 255);
+  --canvas: oklch(0.6001 0.18918 39.782);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
   --paper-card: oklch(0.95 0.004 150);
   --paper-border: oklch(0.86 0.006 150);
-  --paper-primary: oklch(0.48 0.18 255);
+  --paper-primary: oklch(0.6001 0.18918 39.782);
   --inverse: oklch(0.145 0.003 150);
   --inverse-foreground: oklch(0.98 0.002 150);
   --photo-scrim: linear-gradient(90deg, var(--inverse) 0%, var(--inverse) 32%, transparent 75%);
@@ -180,7 +180,7 @@ html { scroll-behavior: smooth; }
   --background: var(--inverse);
   --foreground: var(--inverse-foreground);
   --muted-foreground: oklch(0.8 0.003 150);
-  --primary: oklch(0.7 0.15 255);
+  --primary: oklch(0.6001 0.18918 39.782);
   --primary-foreground: var(--paper-ink);
   --border: oklch(0.98 0.002 150 / 20%);
   color: var(--foreground);
