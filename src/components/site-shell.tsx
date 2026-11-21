@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUp, Briefcase, FolderOpen, House, Linkedin, Mail, Menu, Moon, Sparkles, Sun, User, X } from "lucide-react";
+import { ArrowUp, Briefcase, FolderOpen, House, Linkedin, Mail, Menu, Sparkles, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { portfolioSections, type PortfolioSectionId } from "@/lib/portfolio-navigation";
 
@@ -60,14 +60,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="portfolio-frame min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur">
+      <header className="navigation-surface sticky top-0 z-20 border-b border-border bg-background">
         <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Button asChild variant="link" className="h-auto shrink-0 p-0 font-display text-3xl text-foreground hover:no-underline">
             <a href="#home" onClick={() => setMenuOpen(false)} aria-label="Naveen Kanth — Home">NAVEEN<span className="text-primary">KANTH</span></a>
           </Button>
           <div className="flex items-center gap-2">
             <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex">{links}</nav>
-            <ThemeToggle />
             <Button variant="outline" size="icon" className="lg:hidden" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(open => !open)}>
               {menuOpen ? <X /> : <Menu />}
@@ -252,34 +251,3 @@ export function head(title: string, description: string) {
   };
 }
 
-function ThemeToggle() {
-  const [light, setLight] = useState(false);
-
-  useEffect(() => {
-    setLight(document.documentElement.classList.contains("light"));
-  }, []);
-
-  const toggle = () => {
-    const next = !light;
-    setLight(next);
-    document.documentElement.classList.toggle("light", next);
-    try {
-      localStorage.setItem("theme", next ? "light" : "dark");
-    } catch {
-      // storage unavailable — theme just won't persist
-    }
-  };
-
-  return (
-    <Button
-      variant="outline" size="icon"
-      type="button"
-      onClick={toggle}
-      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
-      title={light ? "Switch to dark mode" : "Switch to light mode"}
-      className="inline-flex size-10 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-    >
-      {light ? <Moon className="size-4" /> : <Sun className="size-4" />}
-    </Button>
-  );
-}

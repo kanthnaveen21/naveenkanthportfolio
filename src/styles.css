@@ -75,6 +75,7 @@
   --input: oklch(0.98 0.002 150 / 28%);
   --ring: var(--primary);
   --canvas: oklch(0.6001 0.18918 39.782);
+  --navigation-background: oklch(0 0 0);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
@@ -160,6 +161,14 @@ html { scroll-behavior: smooth; }
 }
 
 /* Editorial surfaces share tokens across welcome and portfolio sections. */
+.navigation-surface {
+  --background: var(--navigation-background);
+  --foreground: var(--inverse-foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.8 0.003 150);
+  --border: oklch(0.98 0.002 150 / 20%);
+  color: var(--foreground);
+}
 .paper-surface {
   --background: var(--paper);
   --foreground: var(--paper-ink);

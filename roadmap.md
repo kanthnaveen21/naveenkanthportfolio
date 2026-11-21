@@ -1,4 +1,6 @@
 # Tasks
+- [x] Remove the theme switch and fix navigation to black.
+- [x] Remove all skill popups while keeping automatic horizontal scrolling.
 - [x] Redesign the welcome screen and portfolio using the supplied green, black and white reference, preserving content and interactions.
 - [x] Verify the welcome entry, skill popups, project carousel, résumé download and mobile layout.
 - [x] Restyle both résumé preview pages to match the portfolio and verify arrows, themes and original PDF download.

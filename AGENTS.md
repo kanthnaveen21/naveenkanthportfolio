@@ -12,6 +12,6 @@
 - Render the portfolio as ordered anchor sections on the index route; legacy published routes redirect to their corresponding section so old links remain usable.
 - Keep project carousels and downloads in the shared ProjectShowcase component so the supplied assets have one presentation implementation.
 - Use native CSS smooth scrolling and IntersectionObserver section tracking; avoid a second scroll engine that overrides native anchor behavior.
-- Keep editable skill details in a browser-safe data object and render them through one SkillsSection with Radix Dialog, so hover and pinned views share accessible focus and dismissal behavior.
+- Keep editable skill details in a browser-safe data object and render static cards through one auto-scrolling SkillsSection, so skill content has one presentation implementation without popup interactions.
 - Show the WelcomeScreen as a full-screen overlay on the index route that stays until the visitor clicks one of its buttons, so the portfolio stays one anchor page behind it.
 - Use shared editorial surface tokens for contrasting portfolio bands and photo-backed introductions; keep the reference-inspired styling separate from content and interaction logic.
