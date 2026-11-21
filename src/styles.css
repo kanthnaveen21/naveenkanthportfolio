@@ -76,6 +76,9 @@
   --ring: var(--primary);
   --canvas: oklch(0.6001 0.18918 39.782);
   --navigation-background: oklch(0 0 0);
+  --welcome-glass: oklch(0.88 0.045 155 / 88%);
+  --welcome-glass-border: oklch(0.99 0.008 155 / 65%);
+  --welcome-glass-shadow: 0 16px 48px oklch(0.25 0.03 155 / 16%);
   --paper: oklch(0.985 0.002 150);
   --paper-ink: oklch(0.19 0.012 150);
   --paper-muted: oklch(0.47 0.009 150);
@@ -195,8 +198,8 @@ html { scroll-behavior: smooth; }
   color: var(--foreground);
   background: var(--background);
 }
-.welcome-canvas { background: var(--canvas); padding: 20px; }
-.welcome-frame { max-width: 1400px; margin: auto; overflow: hidden; border-radius: 8px; }
+.welcome-canvas { background: var(--welcome-glass); backdrop-filter: blur(24px) saturate(125%); padding: 20px; }
+.welcome-frame { max-width: 1400px; margin: auto; overflow: hidden; border-radius: 8px; border: 1px solid var(--welcome-glass-border); box-shadow: var(--welcome-glass-shadow); }
 .photo-hero { position: relative; isolation: isolate; overflow: hidden; }
 .photo-hero > .hero-photo { position: absolute; right: 0; top: 0; width: 65%; height: 100%; object-fit: cover; object-position: 50% 36%; z-index: -2; }
 .photo-hero::before { content: ''; position: absolute; inset: 0; background: var(--photo-scrim); z-index: -1; }
