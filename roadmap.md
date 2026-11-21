@@ -1,4 +1,5 @@
 # Tasks
+- [x] Remove welcome glass styling, make the outer background transparent, and use a light Experience background.
 - [x] Remove the theme switch and fix navigation to black.
 - [x] Remove all skill popups while keeping automatic horizontal scrolling.
 - [x] Redesign the welcome screen and portfolio using the supplied green, black and white reference, preserving content and interactions.

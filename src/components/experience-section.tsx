@@ -18,7 +18,7 @@ const skills = {
 
 export function ExperienceSection() {
   return (
-    <section id="experience" aria-label="Experience" className="portfolio-section border-t border-border">
+    <section id="experience" aria-label="Experience" className="portfolio-section paper-surface border-t border-border">
       <PageTitle eyebrow="Career" title={<>My data journey <span className="text-primary">so far</span></>} />
       <div className="mx-auto max-w-6xl px-6 pb-20">
         <ol>
