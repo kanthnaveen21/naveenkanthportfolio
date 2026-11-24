@@ -34,7 +34,7 @@ function Index() {
       <section id="home" aria-label="Home" className="portfolio-section portfolio-home photo-hero photo-surface">
         <img src={photo.url} alt="Portrait of Naveen Kanth" className="hero-photo" />
         <div className="anim-slide-l relative max-w-xl">
-          <p className="text-xs font-medium uppercase text-primary">BI Developer · SSRS & Power BI</p>
+          <p className="text-base font-semibold sm:text-lg uppercase text-primary">BI Developer · SSRS & Power BI</p>
           <h1 className="mt-6 font-display uppercase">Data that<br />turns visitors<br />into decisions</h1>
           <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground">I build Power BI dashboards and SSRS reports teams rely on daily. Scroll on to see the work behind them.</p>
           <Button asChild className="mt-8 h-12 rounded-full px-7 font-semibold"><a href="#contact">Hire me now</a></Button>
