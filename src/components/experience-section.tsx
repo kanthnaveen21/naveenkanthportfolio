@@ -5,7 +5,7 @@ import { PageTitle } from "@/components/site-shell";
 const roles = [
   { period: "Sep 2026 — Now", title: "Senior Software Engineer", company: "Clover Infotech Pvt. Ltd", text: "Develop and maintain SSRS and Power BI reports, migrate SAP reports, manage report access and RLS, and automate email subscriptions for stakeholders.", tools: "Power BI, MS SQL, Excel, SSRS, Snowflake" },
   { period: "Jun 2026 — Sep 2026", title: "Associate", company: "PW (PhysicsWallah)", text: "Analyst for four Vidyapeeth education centres — KPI reports and Power BI dashboards for enrolments, revenue and attendance, plus Salesforce productivity analysis.", tools: "Power BI, MS SQL, Excel, Google Sheets, Pandas" },
-  { period: "Jul 2023 — May 2026", title: "PE – AR HW Annotation & Tech", company: "Cognizant Technology Solutions", text: "Built Power BI and Looker Studio dashboards, DAX measures, SSIS ETL packages and SQL views for MIS reporting; prepared MBR, QBR and YBR reviews for leadership.", tools: "Power BI, Looker Studio, MS SQL, Excel, SSIS" },
+  { period: "Jul 2023 — May 2026", title: "MIS Analyst", company: "Cognizant Technology Solutions", text: "Built Power BI and Looker Studio dashboards, DAX measures, SSIS ETL packages and SQL views for MIS reporting; prepared MBR, QBR and YBR reviews for leadership.", tools: "Power BI, Looker Studio, MS SQL, Excel, SSIS" },
 ];
 const skills = {
   "Database": "MS SQL, T-SQL — CTEs, joins, window functions, constraints, views",

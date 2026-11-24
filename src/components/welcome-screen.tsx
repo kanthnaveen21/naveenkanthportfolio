@@ -20,7 +20,7 @@ const slides = [
 const roles = [
   ["Senior Software Engineer", "Clover Infotech"],
   ["Associate", "PW (PhysicsWallah)"],
-  ["PE – AR HW Annotation & Tech", "Cognizant"],
+  ["MIS Analyst", "Cognizant"],
 ] as const;
 
 const tools = ["Power BI", "SSRS", "SSIS", "SQL Server", "DAX", "Power Query", "Looker Studio", "Excel"];
