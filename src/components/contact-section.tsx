@@ -27,7 +27,10 @@ export function ContactSection() {
         <form onSubmit={submit} className="mt-16 max-w-2xl space-y-8 border-t border-border pt-10">
           <input aria-label="Your name" required maxLength={100} placeholder="Your name" className={field} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
           <textarea aria-label="Your message" required maxLength={2000} rows={5} placeholder="Your message" className={field} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
-          <Button type="submit" className="h-auto rounded-full px-8 py-3 uppercase">Send message</Button>
+          <div className="flex flex-wrap gap-4">
+            <Button type="submit" className="h-auto rounded-full px-8 py-3 uppercase">Send message</Button>
+            <Button asChild variant="outline" className="h-auto rounded-full px-8 py-3 uppercase"><a href={resume.url} download="Naveen_Kanth_Resume.pdf">Download résumé</a></Button>
+          </div>
         </form>
       </div>
     </section>
