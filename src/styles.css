@@ -319,9 +319,9 @@ body { background: var(--pastel-gradient) fixed; }
   .photo-hero > .hero-photo { opacity: .35; }
   .photo-hero::before { background: linear-gradient(180deg, oklch(0.95 0.03 40 / 85%) 0%, oklch(0.94 0.03 320 / 70%) 60%, oklch(0.93 0.03 290 / 40%) 100%); }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .photo-hero { display: flex; flex-direction: column; }
-  .photo-hero > .hero-photo { position: relative; order: 2; width: 100%; height: 420px; opacity: 1; margin-top: 36px; border-radius: 28px; box-shadow: var(--glass-shadow); z-index: 0; object-position: 50% 30%; }
+  .photo-hero > .hero-photo { position: relative; order: 2; width: 100%; height: clamp(420px, 70vw, 620px); opacity: 1; margin-top: 36px; border-radius: 28px; box-shadow: var(--glass-shadow); z-index: 0; object-position: 50% 30%; }
   .photo-hero::before { display: none; }
   .photo-hero > p.absolute { display: none; }
 }
