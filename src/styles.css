@@ -274,3 +274,43 @@ html { scroll-behavior: smooth; }
   .welcome-heading { font-size: 58px; }
   .welcome-choice { padding: 16px; }
 }
+
+/* Soft pastel glass theme: peach → lavender → sky gradient, violet accent, frosted rounded cards. */
+:root {
+  --radius: 1.5rem;
+  --pastel-gradient: linear-gradient(170deg, oklch(0.93 0.035 50) 0%, oklch(0.91 0.04 330) 45%, oklch(0.9 0.04 290) 70%, oklch(0.91 0.04 240) 100%);
+  --glass: oklch(0.98 0.01 300 / 55%);
+  --glass-border: oklch(1 0 0 / 70%);
+  --glass-shadow: 0 12px 32px -12px oklch(0.45 0.1 290 / 25%);
+  --background: oklch(0.95 0.02 310);
+  --foreground: oklch(0.3 0.06 290);
+  --card: var(--glass);
+  --primary: oklch(0.5 0.12 290);
+  --primary-foreground: oklch(0.99 0 0);
+  --muted-foreground: oklch(0.52 0.04 290);
+  --border: oklch(1 0 0 / 70%);
+  --input: oklch(0.85 0.03 290);
+  --ring: var(--primary);
+  --paper: transparent; --paper-ink: var(--foreground); --paper-muted: var(--muted-foreground);
+  --paper-card: var(--glass); --paper-border: var(--glass-border); --paper-primary: var(--primary);
+  --inverse: transparent; --inverse-foreground: var(--foreground);
+  --navigation-background: oklch(0.97 0.015 320 / 75%);
+  --welcome-background: transparent; --welcome-card: oklch(0.98 0.01 300);
+  --welcome-gradient: var(--pastel-gradient);
+  --photo-scrim: linear-gradient(90deg, oklch(0.93 0.035 50) 0%, oklch(0.93 0.035 50 / 80%) 35%, transparent 75%);
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+body { background: var(--pastel-gradient) fixed; }
+.navigation-surface { --muted-foreground: oklch(0.45 0.05 290); --border: var(--glass-border); backdrop-filter: blur(18px); }
+.navigation-surface, .paper-surface, .photo-surface { color: var(--foreground); }
+.paper-surface, .photo-surface, #experience .section-heading { background: transparent; }
+.welcome-canvas { --muted-foreground: oklch(0.5 0.04 290); --border: var(--glass-border); --primary-foreground: oklch(0.99 0 0); }
+.welcome-label { background: var(--glass); border: 1px solid var(--glass-border); }
+.welcome-choice, .bg-card { backdrop-filter: blur(16px); box-shadow: var(--glass-shadow); border-color: var(--glass-border) !important; }
+.welcome-choice { border-radius: 28px; }
+.skill-icon { filter: none; background: var(--glass); }
+.font-display { font-weight: 500; text-transform: none; letter-spacing: -0.02em; }
+.section-heading h1 { font-size: 88px; }
+@media (max-width: 767px) { .section-heading h1 { font-size: 48px; } }
+.photo-surface, .photo-hero { --primary: oklch(0.5 0.12 290); --primary-foreground: oklch(0.99 0 0); --muted-foreground: oklch(0.45 0.05 290); }
