@@ -314,3 +314,4 @@ body { background: var(--pastel-gradient) fixed; }
 .section-heading h1 { font-size: 88px; }
 @media (max-width: 767px) { .section-heading h1 { font-size: 48px; } }
 .photo-surface, .photo-hero { --primary: oklch(0.5 0.12 290); --primary-foreground: oklch(0.99 0 0); --muted-foreground: oklch(0.45 0.05 290); }
+.paper-surface, .welcome-canvas, .navigation-surface { --primary-foreground: oklch(0.99 0 0); --accent-foreground: oklch(0.99 0 0); }
