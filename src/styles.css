@@ -346,3 +346,29 @@ body { background: var(--pastel-gradient) fixed; }
   .hero-sign { right: 24px; }
   .hero-photo-wrap { margin: 0 16px; border-radius: 28px; height: clamp(380px, 90vw, 600px); }
 }
+
+/* Phones only: the portrait sits behind the intro text as the section background. */
+@media (max-width: 767px) {
+  .portfolio-home.hero-split { position: relative; overflow: hidden; min-height: 680px; }
+  .hero-panel { background: transparent; padding: 44px 22px 96px; }
+  .hero-photo-wrap {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 0;
+  }
+  .hero-photo-wrap img { object-position: 55% 20%; opacity: .95; }
+  .hero-scroll { color: oklch(0.34 0.05 290); }
+  .hero-photo-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg,
+      oklch(0.97 0.02 40 / 95%) 0%,
+      oklch(0.955 0.025 330 / 88%) 45%,
+      oklch(0.93 0.03 290 / 62%) 100%);
+  }
+}
