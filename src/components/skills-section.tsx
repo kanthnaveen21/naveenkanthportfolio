@@ -48,16 +48,19 @@ export function SkillsSection() {
         onTouchEnd={() => {
           touchTimer.current = setTimeout(() => { paused.current = false; }, 3000);
         }}
-        className="mx-auto max-w-6xl flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pt-2 pb-4 [&>*]:w-64 [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-72">
-        {(Object.keys(skillDetails) as SkillId[]).map(id => {
+        className="skills-wave relative mx-auto max-w-6xl flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pt-4 pb-6 [&>article]:w-56 [&>article]:shrink-0 [&>article]:snap-start">
+        {(Object.keys(skillDetails) as SkillId[]).map((id, i) => {
           const skill = skillDetails[id];
           const image = images[id];
           const Icon = id in icons ? icons[id as keyof typeof icons] : null;
+          const offset = ["sm:pt-40", "sm:pt-16", "sm:pt-32", "sm:pt-4"][i % 4];
           return (
-            <article key={id} className="flex min-h-64 min-w-0 flex-col items-start justify-start rounded-lg border border-border bg-card p-5 text-left sm:p-6">
-              {image ? <img src={image} alt="" loading="lazy" width={80} height={80} className="skill-icon size-20 object-contain" /> : Icon ? <span className="flex size-20 items-center justify-center text-primary"><Icon className="size-14" strokeWidth={1.4} /></span> : null}
-              <h3 className="mt-5 font-display text-2xl text-foreground">{skill.title}</h3>
-              <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground">{skill.description}</p>
+            <article key={id} className={`relative z-10 flex min-w-0 flex-col items-start text-left pt-4 ${offset}`}>
+              <span className="skill-orb flex size-20 items-center justify-center rounded-full">
+                {image ? <img src={image} alt="" loading="lazy" width={44} height={44} className="size-11 object-contain" /> : Icon ? <Icon className="size-9 text-primary" strokeWidth={1.4} /> : null}
+              </span>
+              <h3 className="mt-6 text-xl font-semibold text-foreground">{skill.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{skill.description}</p>
             </article>
           );
         })}
